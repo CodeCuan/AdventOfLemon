@@ -361,4 +361,6 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
-DummyConsoleApp/AdventOfCoding/Data/
+
+# Advent of Code puzzle inputs must not be redistributed
+PuzzleInputs/
