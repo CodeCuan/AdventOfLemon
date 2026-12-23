@@ -12,29 +12,38 @@ public class Day1Crates : Puzzle
         AdventData2026.Day1SampleData
     );
 
-    public override object? PartOne() => SolveSolutionOne();
-
-    public long SolveSolutionOne()
+    private Dictionary<long, int> GetInventoryDict()
     {
         Dictionary<long, int> inventoryDict = new();
         foreach (var item in inventoryList)
         {
             inventoryDict.AddOrIncrement(item, 1);
         }
+        return inventoryDict;
+    }
+
+    public override object? PartOne() => SolveSolutionOne();
+
+    public long SolveSolutionOne()
+    {
+        var inventoryDict = GetInventoryDict();
         var highestThree = inventoryDict.OrderByDescending(x => x.Value).Take(3).ToList();
 
         Log.Info(
             $"The highest three items are: {string.Join(", ", highestThree.Select(x => x.Key))}"
         );
         var product = highestThree.Aggregate((long)1, (acc, x) => acc * x.Key);
+        return product;
+    }
 
+    public override object? PartTwo()
+    {
+        var inventoryDict = GetInventoryDict();
         var lowestThree = inventoryDict.OrderBy(x => x.Value).Take(3).ToList();
         Log.Info(
             $"The lowest three items are: {string.Join(", ", lowestThree.Select(x => x.Key))}"
         );
         var productLowest = lowestThree.Aggregate((long)1, (acc, x) => acc * x.Key);
-        Log.Info($"The product of the lowest three items is: {productLowest}");
-
-        return product;
+        return productLowest;
     }
 }
