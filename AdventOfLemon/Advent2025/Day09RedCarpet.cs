@@ -3,7 +3,6 @@ using AdventOfLemon.Data;
 using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 using AdventOfLemon.Utilities.DataStructures;
-using static AdventOfLemon.Utilities.DataStructures.Coordinate2D;
 
 namespace AdventOfLemon.Advent2025;
 
@@ -35,11 +34,11 @@ public class Day09RedCarpet : Puzzle
         {
             var validRectangles = rectangles
                 .Where(rect =>
-                    chain.coordinates.Contains(rect.Corner1.Key)
-                    && chain.coordinates.Contains(rect.Corner2.Key)
+                    chain.coordinates.Contains(rect.Corner1)
+                    && chain.coordinates.Contains(rect.Corner2)
                 )
                 .ToList();
-            Dictionary<Coordinate2D.CoordinateKey, CarpetCoordinate2D> coordinateMap = new();
+            Dictionary<Coordinate2D, CarpetCoordinate2D> coordinateMap = new();
             foreach (var rectangle in validRectangles)
                 rectangle.PaintCoordinates(coordinateMap);
             if (Log.IsDebugEnabled)
@@ -92,12 +91,12 @@ public class Day09RedCarpet : Puzzle
         foreach (
             var chain in ChaseChains(
                 parentChain,
-                startingEdge.Corner1.Key,
-                new OrderedDictionary<CoordinateKey, Rectangle2D>()
+                startingEdge.Corner1,
+                new OrderedDictionary<Coordinate2D, Rectangle2D>()
                 {
-                    { startingEdge.Corner2.Key, startingEdge },
+                    { startingEdge.Corner2, startingEdge },
                 },
-                [startingEdge.Corner1.Key, startingEdge.Corner2.Key]
+                [startingEdge.Corner1, startingEdge.Corner2]
             )
         )
         {
@@ -107,15 +106,15 @@ public class Day09RedCarpet : Puzzle
 
     public IEnumerable<RectangleChain> ChaseChains(
         RectangleChain chain,
-        CoordinateKey currentPoint,
-        OrderedDictionary<CoordinateKey, Rectangle2D> path,
-        HashSet<CoordinateKey> processedPoints
+        Coordinate2D currentPoint,
+        OrderedDictionary<Coordinate2D, Rectangle2D> path,
+        HashSet<Coordinate2D> processedPoints
     )
     {
         var nextEdges = chain
             .Rectangles.Where(rect =>
                 rect != path.Values.Last()
-                && (rect.Corner1.Key.Equals(currentPoint) || rect.Corner2.Key.Equals(currentPoint))
+                && (rect.Corner1.Equals(currentPoint) || rect.Corner2.Equals(currentPoint))
             )
             .ToList();
         if (nextEdges.Count == 0)
@@ -123,11 +122,11 @@ public class Day09RedCarpet : Puzzle
         foreach (var edge in GetLeftFirst(path.Values.Last(), currentPoint, nextEdges))
         {
             var nextPoint = edge.GetOtherCorner(currentPoint);
-            if (processedPoints.Contains(nextPoint.Key))
+            if (processedPoints.Contains(nextPoint))
             {
                 if (path.Count == 0)
                     continue;
-                var matchPoint = nextPoint.Key;
+                var matchPoint = nextPoint;
                 if (!path.ContainsKey(matchPoint))
                 {
                     matchPoint = path.FirstOrDefault(pair =>
@@ -150,9 +149,9 @@ public class Day09RedCarpet : Puzzle
             else
             {
                 edge.AddCoordinatesToList(processedPoints);
-                path.Add(nextPoint.Key, edge);
+                path.Add(nextPoint, edge);
 
-                foreach (var newChain in ChaseChains(chain, nextPoint.Key, path, processedPoints))
+                foreach (var newChain in ChaseChains(chain, nextPoint, path, processedPoints))
                 {
                     yield return newChain;
                 }
@@ -162,7 +161,7 @@ public class Day09RedCarpet : Puzzle
 
     public IEnumerable<Rectangle2D> GetLeftFirst(
         Rectangle2D currentEdge,
-        CoordinateKey leadingPoint,
+        Coordinate2D leadingPoint,
         List<Rectangle2D> paths
     )
     {
@@ -193,26 +192,26 @@ public class Day09RedCarpet : Puzzle
         foreach (var chain in chains)
         {
             if (
-                chain.coordinates.Contains(rectangle.Corner1.Key)
-                || chain.coordinates.Contains(rectangle.Corner2.Key)
+                chain.coordinates.Contains(rectangle.Corner1)
+                || chain.coordinates.Contains(rectangle.Corner2)
             )
             {
                 chain.Rectangles.Add(rectangle);
-                chain.coordinates.Add(rectangle.Corner1.Key);
-                chain.coordinates.Add(rectangle.Corner2.Key);
+                chain.coordinates.Add(rectangle.Corner1);
+                chain.coordinates.Add(rectangle.Corner2);
                 return;
             }
         }
         var newChain = new RectangleChain();
         newChain.Rectangles.Add(rectangle);
-        newChain.coordinates.Add(rectangle.Corner1.Key);
-        newChain.coordinates.Add(rectangle.Corner2.Key);
+        newChain.coordinates.Add(rectangle.Corner1);
+        newChain.coordinates.Add(rectangle.Corner2);
         chains.Add(newChain);
     }
 
     private Rectangle2D FindBiggestFullRectangle(
         List<Rectangle2D> rectangles,
-        Dictionary<CoordinateKey, CarpetCoordinate2D> coordinateMap
+        Dictionary<Coordinate2D, CarpetCoordinate2D> coordinateMap
     )
     {
         foreach (var rectangle in rectangles)
@@ -229,7 +228,7 @@ public class Day09RedCarpet : Puzzle
     {
         var redCarpets = DataParser
             .SplitLines(input)
-            .Select(inputLine => new Coordinate2D(inputLine))
+            .Select(inputLine => Coordinate2D.Parse(inputLine))
             .ToList();
         List<Coordinate2D> unusedCarpets = [.. redCarpets];
         List<Rectangle2D> rectangles = [];
@@ -243,27 +242,24 @@ public class Day09RedCarpet : Puzzle
         return rectangles;
     }
 
-    public void Paint(
-        Dictionary<Coordinate2D.CoordinateKey, CarpetCoordinate2D> coordinateMap,
-        bool paint
-    )
+    public void Paint(Dictionary<Coordinate2D, CarpetCoordinate2D> coordinateMap, bool paint)
     {
         if (!paint)
             return;
         for (
-            long y = coordinateMap.Values.Min(y => y.Y);
-            y <= coordinateMap.Values.Max(y => y.Y);
+            long y = coordinateMap.Values.Min(y => y.Position.Y);
+            y <= coordinateMap.Values.Max(y => y.Position.Y);
             y++
         )
         {
             string line = "";
             for (
-                long x = coordinateMap.Values.Min(x => x.X);
-                x <= coordinateMap.Values.Max(x => x.X);
+                long x = coordinateMap.Values.Min(x => x.Position.X);
+                x <= coordinateMap.Values.Max(x => x.Position.X);
                 x++
             )
             {
-                var coordinateKey = new Coordinate2D.CoordinateKey(x, y);
+                var coordinateKey = new Coordinate2D(x, y);
                 if (
                     !coordinateMap.TryGetValue(coordinateKey, out var coordinate)
                     || coordinate.IsNone
@@ -291,7 +287,7 @@ public class Day09RedCarpet : Puzzle
         public Coordinate2D Corner2;
         public long Area;
 
-        public CardinalDirection GetDirectionOfRectangle(CoordinateKey leadingPoint)
+        public CardinalDirection GetDirectionOfRectangle(Coordinate2D leadingPoint)
         {
             if (IsHorizontal)
             {
@@ -310,10 +306,10 @@ public class Day09RedCarpet : Puzzle
             throw new Exception("Not cardinal rectangle");
         }
 
-        public void AddCoordinatesToList(ICollection<CoordinateKey> collection)
+        public void AddCoordinatesToList(ICollection<Coordinate2D> collection)
         {
-            collection.Add(Corner1.Key);
-            collection.Add(Corner2.Key);
+            collection.Add(Corner1);
+            collection.Add(Corner2);
         }
 
         public override string ToString()
@@ -340,31 +336,29 @@ public class Day09RedCarpet : Puzzle
         {
             Corner1 = corner1;
             Corner2 = corner2;
-            Area = corner1.GetOffsetArea(corner2);
+            Area = corner1.GetInclusiveArea(corner2);
         }
 
-        public Coordinate2D GetOtherCorner(CoordinateKey corner)
+        public Coordinate2D GetOtherCorner(Coordinate2D corner)
         {
-            if (corner == Corner1.Key)
+            if (corner == Corner1)
                 return Corner2;
-            if (corner == Corner2.Key)
+            if (corner == Corner2)
                 return Corner1;
             throw new Exception("Corner not part of rectangle");
         }
 
-        public void PaintCoordinates(
-            Dictionary<Coordinate2D.CoordinateKey, CarpetCoordinate2D> coordinateMap
-        )
+        public void PaintCoordinates(Dictionary<Coordinate2D, CarpetCoordinate2D> coordinateMap)
         {
             foreach (var coordinateKey in GetPartialBorder())
             {
                 if (!coordinateMap.TryGetValue(coordinateKey, out var coordinate))
                 {
-                    coordinate = new CarpetCoordinate2D(coordinateKey.X, coordinateKey.Y);
+                    coordinate = new CarpetCoordinate2D(coordinateKey);
                     coordinateMap[coordinateKey] = coordinate;
                 }
                 if (!coordinate.IsRed)
-                    if (coordinate.Key == Corner1.Key || coordinate.Key == Corner2.Key)
+                    if (coordinate.Position == Corner1 || coordinate.Position == Corner2)
                         coordinate.IsRed = true;
                     else
                     {
@@ -373,7 +367,7 @@ public class Day09RedCarpet : Puzzle
             }
         }
 
-        public bool IsValidRectangle(Dictionary<CoordinateKey, CarpetCoordinate2D> coordinateMap)
+        public bool IsValidRectangle(Dictionary<Coordinate2D, CarpetCoordinate2D> coordinateMap)
         {
             if (Is2DLine)
                 return true;
@@ -451,7 +445,7 @@ public class Day09RedCarpet : Puzzle
         }
 
         private bool IsValidInDirection(
-            Dictionary<CoordinateKey, CarpetCoordinate2D> coordinateMap,
+            Dictionary<Coordinate2D, CarpetCoordinate2D> coordinateMap,
             long x,
             long y,
             CardinalDirection cardinalDirection
@@ -486,7 +480,7 @@ public class Day09RedCarpet : Puzzle
                 return CornerDirection.DownRight;
         }
 
-        private IEnumerable<Coordinate2D.CoordinateKey> GetPartialBorder()
+        private IEnumerable<Coordinate2D> GetPartialBorder()
         {
             if (Is2DLine)
                 for (
@@ -501,16 +495,16 @@ public class Day09RedCarpet : Puzzle
                         y++
                     )
                     {
-                        yield return new Coordinate2D.CoordinateKey(x, y);
+                        yield return new Coordinate2D(x, y);
                     }
                 }
-            yield return Corner1.Key;
-            yield return Corner2.Key;
+            yield return Corner1;
+            yield return Corner2;
         }
 
-        public bool ContainsMainCorner(CoordinateKey key)
+        public bool ContainsMainCorner(Coordinate2D key)
         {
-            return Corner1.Key == key || Corner2.Key == key;
+            return Corner1 == key || Corner2 == key;
         }
 
         public bool IsLineAndContainsPoint(Coordinate2D point)
@@ -519,22 +513,20 @@ public class Day09RedCarpet : Puzzle
         }
     }
 
-    public class CarpetCoordinate2D : Coordinate2D
+    public class CarpetCoordinate2D(Coordinate2D position)
     {
+        public Coordinate2D Position { get; } = position;
         public bool IsRed = false;
         public bool IsGreen = false;
         public bool IsNone
         {
             get { return !IsRed && !IsGreen; }
         }
-
-        public CarpetCoordinate2D(long x, long y)
-            : base(x, y) { }
     }
 
     public class RectangleChain
     {
-        public HashSet<Coordinate2D.CoordinateKey> coordinates = [];
+        public HashSet<Coordinate2D> coordinates = [];
         public List<Rectangle2D> Rectangles = [];
 
         public RectangleChain() { }

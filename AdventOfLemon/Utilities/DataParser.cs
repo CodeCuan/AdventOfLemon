@@ -89,7 +89,7 @@ public class DataParser
     {
         return input
             .Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries)
-            .Select(row => new Coordinate3D(input))
+            .Select(row => Coordinate3D.Parse(row))
             .ToList();
     }
 }

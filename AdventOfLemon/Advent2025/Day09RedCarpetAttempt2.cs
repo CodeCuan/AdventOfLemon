@@ -69,8 +69,8 @@ public class Day09RedCarpetAttempt2 : Puzzle
         strokeWidth = 10;
         scale = .1;
         bestRectangle = new Rectangle2D(
-            new Coordinate2D("94523,48719"),
-            new Coordinate2D("4733,32241")
+            Coordinate2D.Parse("94523,48719"),
+            Coordinate2D.Parse("4733,32241")
         );
         return GetLargestRectangle(AdventData2025.Day9RedCarpets, false, runLabel: "big");
     }
@@ -95,8 +95,8 @@ public class Day09RedCarpetAttempt2 : Puzzle
         InitData(input);
         Log.Debug($"init data complete, processing lines into shapes");
         var rectangle = new Rectangle2D(
-            new Coordinate2D("5991,68827"),
-            new Coordinate2D("94523,50049")
+            Coordinate2D.Parse("5991,68827"),
+            Coordinate2D.Parse("94523,50049")
         );
         OutputShape(
             "Straight lines",
@@ -223,7 +223,7 @@ public class Day09RedCarpetAttempt2 : Puzzle
         horizontalLines = [];
         redCarpets = DataParser
             .SplitLines(input)
-            .Select(inputLine => new Coordinate2D(inputLine))
+            .Select(inputLine => Coordinate2D.Parse(inputLine))
             .ToList();
 
         foreach (var carpet in redCarpets)

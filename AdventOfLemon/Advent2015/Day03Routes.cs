@@ -1,4 +1,5 @@
-﻿using AdventOfLemon.Data;
+﻿using AdventOfLemon.Constants;
+using AdventOfLemon.Data;
 using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities.DataStructures;
 
@@ -15,7 +16,7 @@ public class Day03Routes : Puzzle
     {
         long x = 0;
         long y = 0;
-        HashSet<Coordinate2D.CoordinateKey> coordinates = [new Coordinate2D.CoordinateKey(x, y)];
+        HashSet<Coordinate2D> coordinates = [new Coordinate2D(x, y)];
         foreach (var direction in input)
         {
             switch (direction)
@@ -35,7 +36,7 @@ public class Day03Routes : Puzzle
                 default:
                     throw new Exception("Invalid direction");
             }
-            coordinates.Add(new Coordinate2D.CoordinateKey(x, y));
+            coordinates.Add(new Coordinate2D(x, y));
         }
         return coordinates.Count;
     }
@@ -47,28 +48,28 @@ public class Day03Routes : Puzzle
             [true] = new Coordinate2D(0, 0), // Santa
             [false] = new Coordinate2D(0, 0), // Robo-Santa
         };
-        HashSet<Coordinate2D.CoordinateKey> coordinates = [new Coordinate2D.CoordinateKey(0, 0)];
+        HashSet<Coordinate2D> coordinates = [new Coordinate2D(0, 0)];
         bool isSanta = true;
         foreach (var direction in input)
         {
             switch (direction)
             {
                 case '>':
-                    deliverers[isSanta].X++;
+                    deliverers[isSanta] = deliverers[isSanta].Step(CardinalDirection.Right);
                     break;
                 case '<':
-                    deliverers[isSanta].X--;
+                    deliverers[isSanta] = deliverers[isSanta].Step(CardinalDirection.Left);
                     break;
                 case '^':
-                    deliverers[isSanta].Y++;
+                    deliverers[isSanta] = deliverers[isSanta].Step(CardinalDirection.Up);
                     break;
                 case 'v':
-                    deliverers[isSanta].Y--;
+                    deliverers[isSanta] = deliverers[isSanta].Step(CardinalDirection.Down);
                     break;
                 default:
                     throw new Exception("Invalid direction");
             }
-            coordinates.Add(deliverers[isSanta].Key);
+            coordinates.Add(deliverers[isSanta]);
             isSanta = !isSanta;
         }
         return coordinates.Count;

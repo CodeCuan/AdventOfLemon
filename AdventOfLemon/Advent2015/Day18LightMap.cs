@@ -37,7 +37,7 @@ public class Day18LightMap : Puzzle
             var line = new StringBuilder();
             for (int x = 0; x <= xMax; x++)
             {
-                var key = new Coordinate2D.CoordinateKey(x, y);
+                var key = new Coordinate2D(x, y);
                 line.Append(LightMap[key] ? '#' : '.');
             }
             Log.Debug(line.ToString());
@@ -47,7 +47,7 @@ public class Day18LightMap : Puzzle
 
     private void CycleMap(bool forceCorners)
     {
-        var lightMap = new DefaultDictionary<Coordinate2D.CoordinateKey, bool>();
+        var lightMap = new DefaultDictionary<Coordinate2D, bool>();
         foreach (var light in LightMap.ToList())
         {
             if (forceCorners && corners.Contains(light.Key))
@@ -69,7 +69,7 @@ public class Day18LightMap : Puzzle
         LightMap = lightMap;
     }
 
-    private int CountNeighbours(Coordinate2D.CoordinateKey key)
+    private int CountNeighbours(Coordinate2D key)
     {
         int neighbours = 0;
         for (long x = key.X - 1; x <= key.X + 1; x++)
@@ -78,7 +78,7 @@ public class Day18LightMap : Puzzle
             {
                 if (x == key.X && y == key.Y)
                     continue;
-                var neighbourKey = new Coordinate2D.CoordinateKey(x, y);
+                var neighbourKey = new Coordinate2D(x, y);
                 if (LightMap[neighbourKey])
                 {
                     neighbours++;
@@ -99,7 +99,7 @@ public class Day18LightMap : Puzzle
             var x = 0;
             foreach (var lightChar in line)
             {
-                LightMap[new Coordinate2D.CoordinateKey(x, y)] = (lightChar == '#');
+                LightMap[new Coordinate2D(x, y)] = (lightChar == '#');
                 x++;
             }
             maxX = x - 1;
@@ -115,8 +115,8 @@ public class Day18LightMap : Puzzle
                 LightMap[corner] = true;
     }
 
-    public DefaultDictionary<Coordinate2D.CoordinateKey, bool> LightMap = [];
+    public DefaultDictionary<Coordinate2D, bool> LightMap = [];
     public long maxX;
     public long maxY;
-    public HashSet<Coordinate2D.CoordinateKey> corners = [];
+    public HashSet<Coordinate2D> corners = [];
 }

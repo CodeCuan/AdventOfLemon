@@ -12,8 +12,8 @@ public class Day06Lights : Puzzle
 
     public override object? PartTwo() => CountLights(AdventData2015.Day6LightToggles, true);
 
-    public DefaultDictionary<Coordinate2D.CoordinateKey, bool> lights = new();
-    public DefaultDictionary<Coordinate2D.CoordinateKey, int> lights2 = new();
+    public DefaultDictionary<Coordinate2D, bool> lights = new();
+    public DefaultDictionary<Coordinate2D, int> lights2 = new();
 
     public int CountLights(string input, bool advanced)
     {
@@ -50,9 +50,9 @@ public class Day06Lights : Puzzle
                 Operation = OperationType.Toggle;
             }
             currentIndex++;
-            From = new Coordinate2D(sections[currentIndex]);
+            From = Coordinate2D.Parse(sections[currentIndex]);
             currentIndex += 2;
-            To = new Coordinate2D(sections[currentIndex]);
+            To = Coordinate2D.Parse(sections[currentIndex]);
         }
 
         public Coordinate2D From;
@@ -71,7 +71,7 @@ public class Day06Lights : Puzzle
             return $"{Operation} {From} - {To}";
         }
 
-        internal void PerformOperation(DefaultDictionary<Coordinate2D.CoordinateKey, bool> lights)
+        internal void PerformOperation(DefaultDictionary<Coordinate2D, bool> lights)
         {
             foreach (var coordinate in GetCoordinateRange())
             {
@@ -90,7 +90,7 @@ public class Day06Lights : Puzzle
             }
         }
 
-        internal void PerformOperation(DefaultDictionary<Coordinate2D.CoordinateKey, int> lights)
+        internal void PerformOperation(DefaultDictionary<Coordinate2D, int> lights)
         {
             foreach (var coordinate in GetCoordinateRange())
             {
@@ -110,7 +110,7 @@ public class Day06Lights : Puzzle
             }
         }
 
-        private IEnumerable<Coordinate2D.CoordinateKey> GetCoordinateRange()
+        private IEnumerable<Coordinate2D> GetCoordinateRange()
         {
             var xMin = Math.Min(From.X, To.X);
             var xMax = Math.Max(From.X, To.X);
@@ -120,7 +120,7 @@ public class Day06Lights : Puzzle
             {
                 for (long y = yMin; y <= yMax; y++)
                 {
-                    yield return new Coordinate2D.CoordinateKey(x, y);
+                    yield return new Coordinate2D(x, y);
                 }
             }
         }

@@ -1,84 +1,60 @@
-﻿namespace AdventOfLemon.Utilities.DataStructures;
+using AdventOfLemon.Constants;
 
-public class Coordinate2D
+namespace AdventOfLemon.Utilities.DataStructures;
+
+/// <summary>A point, or an offset between two points. Y points up.</summary>
+/// <remarks>
+/// Keep the generated GetHashCode: with HashCode.Combine, filling a large grid dictionary
+/// (2015 day 6) took about five times as long.
+/// </remarks>
+public readonly record struct Coordinate2D(long X, long Y)
 {
-    public override string ToString()
+    /// <summary>Parses exactly two whole numbers, such as "3,-4".</summary>
+    public static Coordinate2D Parse(string input, char separator = ',')
     {
-        return $"{X},{Y}";
+        var parts = input.Split(separator);
+        if (
+            parts.Length == 2
+            && long.TryParse(parts[0], out var x)
+            && long.TryParse(parts[1], out var y)
+        )
+            return new(x, y);
+        throw new FormatException($"'{input}' should be two numbers split by '{separator}'.");
     }
 
-    public long X { get; set; }
-    public long Y { get; set; }
+    public static Coordinate2D operator +(Coordinate2D left, Coordinate2D right) =>
+        new(left.X + right.X, left.Y + right.Y);
 
-    public CoordinateKey Key
-    {
-        get { return new(X, Y); }
-    }
+    public static Coordinate2D operator -(Coordinate2D left, Coordinate2D right) =>
+        new(left.X - right.X, left.Y - right.Y);
 
-    public Coordinate2D(long x, long y)
-    {
-        X = x;
-        Y = y;
-    }
-
-    public Coordinate2D(string input)
-    {
-        var parts = input.Split(',', StringSplitOptions.RemoveEmptyEntries);
-        X = long.Parse(parts[0]);
-        Y = long.Parse(parts[1]);
-    }
-
-    public Coordinate2D GetAbsoluteDistance(Coordinate2D toPoint)
-    {
-        return new Coordinate2D(Math.Abs(toPoint.X - X), Math.Abs(toPoint.Y - Y));
-    }
-
-    public double GetDistanceSquared(Coordinate2D toPoint)
-    {
-        return Math.Pow(X - toPoint.X, 2) + Math.Pow(Y - toPoint.Y, 2);
-    }
-
-    public long GetArea(Coordinate2D toPoint)
-    {
-        return Math.Abs((X - toPoint.X) * (Y - toPoint.Y));
-    }
-
-    public long GetOffsetArea(Coordinate2D toPoint)
-    {
-        var rectangle = GetAbsoluteDistance(toPoint);
-        return (rectangle.X + 1) * (rectangle.Y + 1);
-    }
-
-    public struct CoordinateKey(long X, long Y)
-    {
-        public readonly long X = X;
-        public readonly long Y = Y;
-
-        public override string ToString()
+    /// <summary>Moves in a direction. Up increases Y.</summary>
+    public Coordinate2D Step(CardinalDirection direction, long distance = 1) =>
+        direction switch
         {
-            return $"{X},{Y}";
-        }
+            CardinalDirection.Up => this with { Y = Y + distance },
+            CardinalDirection.Down => this with { Y = Y - distance },
+            CardinalDirection.Left => this with { X = X - distance },
+            CardinalDirection.Right => this with { X = X + distance },
+            _ => throw new ArgumentOutOfRangeException(nameof(direction), direction, null),
+        };
 
-        public override bool Equals(object? obj)
-        {
-            return obj is CoordinateKey other && Equals(other)
-                || obj is Coordinate2D coord && Equals(coord.Key);
-        }
+    public long GetManhattanDistance(Coordinate2D toPoint) =>
+        Math.Abs(toPoint.X - X) + Math.Abs(toPoint.Y - Y);
 
-        public bool Equals(CoordinateKey other)
-        {
-            return X == other.X && Y == other.Y;
-        }
+    /// <summary>The distance along each axis, ignoring direction.</summary>
+    public Coordinate2D GetAbsoluteOffset(Coordinate2D toPoint) =>
+        new(Math.Abs(toPoint.X - X), Math.Abs(toPoint.Y - Y));
 
-        public override int GetHashCode()
-        {
-            return HashCode.Combine(X, Y);
-        }
+    /// <summary>The area between two points, so points on the same line have no area.</summary>
+    public long GetArea(Coordinate2D toPoint) => Math.Abs((X - toPoint.X) * (Y - toPoint.Y));
 
-        public static bool operator ==(CoordinateKey left, CoordinateKey right) =>
-            left.Equals(right);
-
-        public static bool operator !=(CoordinateKey left, CoordinateKey right) =>
-            !left.Equals(right);
+    /// <summary>The number of tiles in the rectangle, counting both corner tiles.</summary>
+    public long GetInclusiveArea(Coordinate2D toPoint)
+    {
+        var offset = GetAbsoluteOffset(toPoint);
+        return (offset.X + 1) * (offset.Y + 1);
     }
+
+    public override string ToString() => $"{X},{Y}";
 }

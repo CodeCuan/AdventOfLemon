@@ -18,12 +18,18 @@ public class Coordinate3D
         Z = z;
     }
 
-    public Coordinate3D(string input, char seperator = ',')
+    /// <summary>Parses exactly three whole numbers, such as "3,-4,5".</summary>
+    public static Coordinate3D Parse(string input, char separator = ',')
     {
-        var parts = input.Split(seperator, StringSplitOptions.RemoveEmptyEntries);
-        X = long.Parse(parts[0]);
-        Y = long.Parse(parts[1]);
-        Z = long.Parse(parts[2]);
+        var parts = input.Split(separator);
+        if (
+            parts.Length == 3
+            && long.TryParse(parts[0], out var x)
+            && long.TryParse(parts[1], out var y)
+            && long.TryParse(parts[2], out var z)
+        )
+            return new(x, y, z);
+        throw new FormatException($"'{input}' should be three numbers split by '{separator}'.");
     }
 
     public bool ContainsPoint(Coordinate3D point)
@@ -31,7 +37,8 @@ public class Coordinate3D
         return point.X <= X && point.Y <= Y && point.Z <= Z;
     }
 
-    public Coordinate3D GetAbsoluteDistance(Coordinate3D toPoint)
+    /// <summary>The distance along each axis, ignoring direction.</summary>
+    public Coordinate3D GetAbsoluteOffset(Coordinate3D toPoint)
     {
         return new Coordinate3D(
             Math.Abs(toPoint.X - X),
@@ -40,9 +47,12 @@ public class Coordinate3D
         );
     }
 
-    public double GetDistanceSquared(Coordinate3D toPoint)
+    public long GetDistanceSquared(Coordinate3D toPoint)
     {
-        return Math.Pow(X - toPoint.X, 2) + Math.Pow(Y - toPoint.Y, 2) + Math.Pow(Z - toPoint.Z, 2);
+        var x = X - toPoint.X;
+        var y = Y - toPoint.Y;
+        var z = Z - toPoint.Z;
+        return x * x + y * y + z * z;
     }
 
     public long GetVolume()

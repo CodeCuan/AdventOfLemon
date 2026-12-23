@@ -24,7 +24,10 @@ public class Day02PaperSizing : Puzzle
 
     public void InitPoints(string input)
     {
-        points = DataParser.SplitLines(input).Select(line => new Coordinate3D(line, 'x')).ToList();
+        points = DataParser
+            .SplitLines(input)
+            .Select(line => Coordinate3D.Parse(line, 'x'))
+            .ToList();
     }
 
     public long GetSurfaceArea()

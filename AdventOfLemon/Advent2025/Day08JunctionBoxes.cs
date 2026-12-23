@@ -20,7 +20,7 @@ public class Day08JunctionBoxes : Puzzle
     {
         Coordinates = DataParser
             .SplitLines(input)
-            .Select(inputLine => new Coordinate3D(inputLine))
+            .Select(inputLine => Coordinate3D.Parse(inputLine))
             .ToList();
 
         var closestNeighbours = GetClosestDistances();
@@ -41,7 +41,7 @@ public class Day08JunctionBoxes : Puzzle
     {
         Coordinates = DataParser
             .SplitLines(input)
-            .Select(inputLine => new Coordinate3D(inputLine))
+            .Select(inputLine => Coordinate3D.Parse(inputLine))
             .ToList();
         var closestNeighbours = GetClosestDistances();
         List<HashSet<Coordinate3D>> connectedCircuits = [];
@@ -109,7 +109,7 @@ public class Day08JunctionBoxes : Puzzle
         public Coordinate3D coord1;
         public Coordinate3D coord2;
 
-        public double DistanceSquared;
+        public long DistanceSquared;
 
         public LinkedCoordinates3D(Coordinate3D coord1, Coordinate3D coord2)
         {
