@@ -5,14 +5,22 @@ namespace AdventOfLemon.Utilities;
 
 public class DataParser
 {
+    public static List<int> ParseDataIntoIntList(string input)
+    {
+        return
+        [
+            .. input.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries).Select(int.Parse),
+        ];
+    }
+
     public static List<List<int>> ParseDataIntoIntLists(string input, bool noSeperator = false)
     {
-        var result = new List<List<int>>();
-        foreach (var entry in input.Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries))
-        {
-            result.Add(ParseDataLine(entry, noSeperator));
-        }
-        return result;
+        return
+        [
+            .. input
+                .Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries)
+                .Select(entry => ParseDataLine(entry, noSeperator)),
+        ];
     }
 
     public static List<int> ParseDataLine(string input, bool noSeperator = false)
@@ -31,10 +39,12 @@ public class DataParser
 
     public static List<string> SplitLines(string input, bool toLower = false, bool trim = true)
     {
-        return input
-            .Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries)
-            .Select(row => FormatLine(row, toLower, trim))
-            .ToList();
+        return
+        [
+            .. input
+                .Split(['\r', '\n'], StringSplitOptions.RemoveEmptyEntries)
+                .Select(row => FormatLine(row, toLower, trim)),
+        ];
     }
 
     private static string FormatLine(string line, bool toLower, bool trim)

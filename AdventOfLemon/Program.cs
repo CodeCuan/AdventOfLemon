@@ -1,10 +1,10 @@
-using AdventOfLemon.Advent2015;
+using AdventOfLemon.Advent2026;
 using AdventOfLemon.Data;
 
 try
 {
-    Day25WeatherMachine solution = new();
-    solution.Main();
+    Day1Crates solution = new();
+    await solution.Main();
 }
 catch (PuzzleInputException ex)
 {
