@@ -1,10 +1,23 @@
 ﻿using System.Data;
 using AdventOfLemon.Utilities.DataStructures;
+using AdventOfLemon.Utilities.Extensions;
 
 namespace AdventOfLemon.Utilities;
 
 public class DataParser
 {
+    public static Dictionary<char, int> ProcessStringFrequencies(string source)
+    {
+        return source.Aggregate(
+            new Dictionary<char, int>(),
+            (dict, c) =>
+            {
+                dict.AddOrIncrement(c, 1);
+                return dict;
+            }
+        );
+    }
+
     public static List<int> ParseDataIntoIntList(string input)
     {
         return

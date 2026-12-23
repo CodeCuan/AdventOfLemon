@@ -29,7 +29,7 @@ public class Day02Title : Puzzle
 
 That is all the registration there is. Leave out `PartTwo` until it is solved. Each part runs on a new instance, so parts can't share state.
 
-Use `Log.Info` for messages that should always show and `Log.Debug` for `--verbose` ones. `using (Log.Time("parse")) { ... }` debug logs how long a step took. `Log` is silent in tests, and is not set yet in constructors.
+Use `Log.Info` for messages that should always show and `Log.Debug` for `--verbose` ones. `using (Log.Time("parse")) { ... }` debug logs how long a step took. `Log` is silent in tests unless set to a `TestPuzzleLog`, and is not set yet in constructors.
 
 ## Puzzle inputs
 
