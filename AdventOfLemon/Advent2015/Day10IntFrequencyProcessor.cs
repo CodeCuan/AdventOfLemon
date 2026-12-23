@@ -3,36 +3,38 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using AdventOfLemon.Framework;
 
 namespace AdventOfLemon.Advent2015;
 
-public class Day10IntFrequencyProcessor
+[Puzzle(2015, 10, "Int Frequency Processor")]
+public class Day10IntFrequencyProcessor : Puzzle
 {
-    public void Main()
+    private const string Input = "1113222113";
+
+    public override object? PartOne() => ProcessRepeatedly(Input, 40).Length;
+
+    public override object? PartTwo() => ProcessRepeatedly(Input, 50).Length;
+
+    public string ProcessRepeatedly(string input, int times)
     {
-        Console.WriteLine("Day 10 Int Frequency Processor");
-        var starting = "1113222113";
-        var stoppy = System.Diagnostics.Stopwatch.StartNew();
-        for (int i = 0; i < 50; i++)
+        for (int i = 0; i < times; i++)
         {
-            starting = ProcessString(starting);
+            input = ProcessString(input);
         }
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Processed string - length is {starting.Length} . Processed in {stoppy.ElapsedMilliseconds}"
-        );
+        return input;
     }
 
     public string ProcessString(string input)
     {
-        string output = "";
+        var output = new StringBuilder();
         char currentChar = input[0];
         int currentCount = 1;
         foreach (var ch in input.Skip(1))
         {
             if (ch != currentChar)
             {
-                output += $"{currentCount}{currentChar}";
+                output.Append(currentCount).Append(currentChar);
                 currentChar = ch;
                 currentCount = 1;
             }
@@ -41,7 +43,7 @@ public class Day10IntFrequencyProcessor
                 currentCount++;
             }
         }
-        output += $"{currentCount}{currentChar}";
-        return output;
+        output.Append(currentCount).Append(currentChar);
+        return output.ToString();
     }
 }

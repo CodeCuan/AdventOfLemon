@@ -1,31 +1,20 @@
-﻿using System.Diagnostics;
+﻿using AdventOfLemon.Framework;
 using Google.OrTools.ConstraintSolver;
 
 namespace AdventOfLemon.Advent2015;
 
-public class Day20HouseGifts
+[Puzzle(2015, 20, "House Gifts")]
+public class Day20HouseGifts : Puzzle
 {
-    public void Main()
-    {
-        Console.WriteLine("Day 20 House Gifts");
-        LogSample();
-        var stoppy = Stopwatch.StartNew();
-        var houseNum = GetMinHouseNumber(34000000, false);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"House number receiving at least 34,000,000 presents: {houseNum} . Completed in {stoppy.ElapsedMilliseconds} ms"
-        );
-        stoppy.Restart();
-        houseNum = GetMinHouseNumber(34000000, false, presentsPerHouse: 11, maxGifts: 50);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"House number receiving at least 34,000,000 presents: {houseNum} . Completed in {stoppy.ElapsedMilliseconds} ms"
-        );
-    }
+    private const int TargetPresents = 34000000;
+
+    public override object? PartOne() => GetMinHouseNumber(TargetPresents);
+
+    public override object? PartTwo() =>
+        GetMinHouseNumber(TargetPresents, presentsPerHouse: 11, maxGifts: 50);
 
     public int GetMinHouseNumber(
         int targetPresents,
-        bool log,
         int presentsPerHouse = 10,
         int? maxGifts = null
     )
@@ -37,25 +26,14 @@ public class Day20HouseGifts
             if (presents >= targetPresents)
                 return houseNumber;
             houseNumber++;
-            if (log && houseNumber % 100 == 0)
-                Console.WriteLine($"Checked up to house {houseNumber}, {presents} presents");
+            if (houseNumber % 100_000 == 0)
+                Log.Debug($"Checked up to house {houseNumber}, {presents} presents");
         }
     }
 
-    public void LogSample()
-    {
-        for (int houseNumber = 1; houseNumber <= 10; houseNumber++)
-        {
-            var presents = CountGifteres(houseNumber);
-            Console.WriteLine($"House {houseNumber} gets {presents} presents");
-        }
-    }
-
-    public int CountGifteres(int houseNumber, int? maxGifts = null, bool log = false)
+    public int CountGifteres(int houseNumber, int? maxGifts = null)
     {
         var factors = GetFactors(houseNumber, maxGifts);
-        if (log)
-            Console.WriteLine($"House {houseNumber} factors: {string.Join(", ", factors)}");
         int totalPresents = factors.Sum(f => f);
         return totalPresents;
     }

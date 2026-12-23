@@ -1,34 +1,19 @@
 ﻿using System.ComponentModel.Design;
+using System.Text;
 using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 using AdventOfLemon.Utilities.DataStructures;
 
 namespace AdventOfLemon.Advent2015;
 
-public class Day18LightMap
+[Puzzle(2015, 18, "Light Map")]
+public class Day18LightMap : Puzzle
 {
-    public void Main()
-    {
-        log = true;
-        Console.WriteLine(
-            $"Sample has {CountLights(@".#.#.#
-...##.
-#....#
-..#...
-#.#..#
-####..
-", 5, true)}"
-        );
-        log = false;
-        Console.WriteLine("Day 18 Light Map");
-        var lightCount = CountLights(AdventData2015.Day18LightMap);
-        Console.WriteLine($"After cycles there are {lightCount} lights on");
+    public override object? PartOne() => CountLights(AdventData2015.Day18LightMap);
 
-        var lightCountXCorners = CountLights(AdventData2015.Day18LightMap, forceCorners: true);
-        Console.WriteLine($"After cycles sans corners there are {lightCountXCorners} lights on");
-    }
-
-    private bool log = false;
+    public override object? PartTwo() =>
+        CountLights(AdventData2015.Day18LightMap, forceCorners: true);
 
     public int CountLights(string input, int cycleCount = 100, bool forceCorners = false)
     {
@@ -43,20 +28,21 @@ public class Day18LightMap
 
     private void LogMap()
     {
-        if (!log)
+        if (!Log.IsDebugEnabled)
             return;
         var xMax = LightMap.Max(m => m.Key.X);
         var yMax = LightMap.Max(m => m.Key.Y);
         for (int y = 0; y <= yMax; y++)
         {
+            var line = new StringBuilder();
             for (int x = 0; x <= xMax; x++)
             {
                 var key = new Coordinate2D.CoordinateKey(x, y);
-                Console.Write(LightMap[key] ? '#' : '.');
+                line.Append(LightMap[key] ? '#' : '.');
             }
-            Console.WriteLine();
+            Log.Debug(line.ToString());
         }
-        Console.WriteLine();
+        Log.Debug("");
     }
 
     private void CycleMap(bool forceCorners)

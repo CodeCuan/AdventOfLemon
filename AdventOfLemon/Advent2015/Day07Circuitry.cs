@@ -1,26 +1,17 @@
 ﻿using System.Collections;
-using System.Diagnostics;
 using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 using AdventOfLemon.Utilities.Extensions;
 
 namespace AdventOfLemon.Advent2015;
 
-public class Day07Circuitry
+[Puzzle(2015, 7, "Circuitry")]
+public class Day07Circuitry : Puzzle
 {
-    public void Main()
-    {
-        Console.WriteLine("Day 7 Circuitry");
-        var stoppy = Stopwatch.StartNew();
-        var signal = GetSignal(AdventData2015.Day7Circuitry);
-        stoppy.Stop();
-        Console.WriteLine($"Signal on wire a: {signal} . Took {stoppy.ElapsedMilliseconds} ms");
+    public override object? PartOne() => GetSignal(AdventData2015.Day7Circuitry);
 
-        stoppy.Restart();
-        signal = GetSignalDoubleParse(AdventData2015.Day7Circuitry);
-        stoppy.Stop();
-        Console.WriteLine($"New signal on wire a: {signal} . Took {stoppy.ElapsedMilliseconds} ms");
-    }
+    public override object? PartTwo() => GetSignalDoubleParse(AdventData2015.Day7Circuitry);
 
     public void LogSignal(string input)
     {
@@ -31,7 +22,7 @@ public class Day07Circuitry
         foreach (var wireKey in wires.Keys.Order())
         {
             var bitVal = wires[wireKey].GetSignalValue(wires);
-            Console.WriteLine($"{wireKey}: {bitVal.ToInt()}");
+            Log.Info($"{wireKey}: {bitVal.ToInt()}");
         }
     }
 

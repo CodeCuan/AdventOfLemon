@@ -1,16 +1,15 @@
 ﻿using System.Text.RegularExpressions;
 using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 
 namespace AdventOfLemon.Advent2025
 {
-    public class Day02CodeValidator
+    [Puzzle(2025, 2, "Code Validator")]
+    public class Day02CodeValidator : Puzzle
     {
-        public void Main()
-        {
-            GetInvalidNumberSum("11-22", false);
-            GetInvalidNumberSum("95-115", false);
-            GetInvalidNumberSum(AdventData2025.Day2Codes, false);
-        }
+        public override object? PartOne() => GetInvalidNumberSum(AdventData2025.Day2Codes, true);
+
+        public override object? PartTwo() => GetInvalidNumberSum(AdventData2025.Day2Codes, false);
 
         public IEnumerable<CodeRange> ParseRanges(string data)
         {
@@ -34,7 +33,6 @@ namespace AdventOfLemon.Advent2025
                     }
                 }
             }
-            Console.WriteLine($"Invalid number sum: {sum}");
             return sum;
         }
 

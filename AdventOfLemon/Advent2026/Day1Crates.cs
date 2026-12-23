@@ -1,21 +1,20 @@
 ﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 using AdventOfLemon.Utilities.Extensions;
 
 namespace AdventOfLemon.Advent2026;
 
-public class Day1Crates
+[Puzzle(2026, 1, "Crates")]
+public class Day1Crates : Puzzle
 {
     private List<int> inventoryList = DataParser.ParseDataIntoIntList(
         AdventData2026.Day1SampleData
     );
 
-    public async Task Main()
-    {
-        SolveSolutionOne();
-    }
+    public override object? PartOne() => SolveSolutionOne();
 
-    public void SolveSolutionOne()
+    public long SolveSolutionOne()
     {
         Dictionary<long, int> inventoryDict = new();
         foreach (var item in inventoryList)
@@ -24,17 +23,18 @@ public class Day1Crates
         }
         var highestThree = inventoryDict.OrderByDescending(x => x.Value).Take(3).ToList();
 
-        Console.WriteLine(
+        Log.Info(
             $"The highest three items are: {string.Join(", ", highestThree.Select(x => x.Key))}"
         );
         var product = highestThree.Aggregate((long)1, (acc, x) => acc * x.Key);
-        Console.WriteLine($"The product of the highest three items is: {product}");
 
         var lowestThree = inventoryDict.OrderBy(x => x.Value).Take(3).ToList();
-        Console.WriteLine(
+        Log.Info(
             $"The lowest three items are: {string.Join(", ", lowestThree.Select(x => x.Key))}"
         );
         var productLowest = lowestThree.Aggregate((long)1, (acc, x) => acc * x.Key);
-        Console.WriteLine($"The product of the lowest three items is: {productLowest}");
+        Log.Info($"The product of the lowest three items is: {productLowest}");
+
+        return product;
     }
 }

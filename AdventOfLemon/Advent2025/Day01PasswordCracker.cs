@@ -1,22 +1,22 @@
 ﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 
 namespace AdventOfLemon.Advent2025;
 
-public class Day01PasswordCracker
+[Puzzle(2025, 1, "Password Cracker")]
+public class Day01PasswordCracker : Puzzle
 {
-    List<string> codes = [];
     const int startingPos = 50;
 
-    public Day01PasswordCracker() { }
+    public override object? PartOne() => CrackPasswords(LoadCodes());
 
-    public void Main()
-    {
-        codes = DataParser.SplitLines(AdventData2025.Day1Rotations, true);
-        CrackPasswordsAdvanced();
-    }
+    public override object? PartTwo() => CrackPasswordsAdvanced(LoadCodes());
 
-    public void CrackPasswords()
+    private static List<string> LoadCodes() =>
+        DataParser.SplitLines(AdventData2025.Day1Rotations, true);
+
+    public int CrackPasswords(List<string> codes)
     {
         int password = 0;
         int position = startingPos;
@@ -33,13 +33,11 @@ public class Day01PasswordCracker
             if (position == 0)
                 password++;
         }
-        Console.WriteLine($"The password is: {password}");
+        return password;
     }
 
-    public int CrackPasswordsAdvanced(List<string>? inputData = null)
+    public int CrackPasswordsAdvanced(List<string> codes)
     {
-        if (inputData != null)
-            codes = inputData;
         int password = 0;
         int position = startingPos;
         foreach (var code in codes)
@@ -55,7 +53,6 @@ public class Day01PasswordCracker
 
             position = (position + 100) % 100;
         }
-        Console.WriteLine($"The password is: {password}");
         return password;
     }
 

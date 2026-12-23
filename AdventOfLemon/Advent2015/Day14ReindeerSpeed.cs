@@ -1,26 +1,16 @@
-﻿using System.Diagnostics;
-using AdventOfLemon.Data;
+﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 using AdventOfLemon.Utilities.DataStructures;
 
 namespace AdventOfLemon.Advent2015;
 
-public class Day14ReindeerSpeed
+[Puzzle(2015, 14, "Reindeer Speed")]
+public class Day14ReindeerSpeed : Puzzle
 {
-    public void Main()
-    {
-        Console.WriteLine("Day 14: Reindeer Speed");
-        var stoppy = Stopwatch.StartNew();
-        var maxDistance = GetMaxTravel(2503, AdventData2015.Day14Speeds);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Max distance travelled: {maxDistance} . time taken {stoppy.ElapsedMilliseconds} ms"
-        );
-        stoppy.Restart();
-        var maxPoints = GetMaxPoints(2503, AdventData2015.Day14Speeds);
-        stoppy.Stop();
-        Console.WriteLine($"Max points: {maxPoints} . time taken {stoppy.ElapsedMilliseconds} ms");
-    }
+    public override object? PartOne() => GetMaxTravel(2503, AdventData2015.Day14Speeds);
+
+    public override object? PartTwo() => GetMaxPoints(2503, AdventData2015.Day14Speeds);
 
     private int GetMaxPoints(int totalTTime, string input)
     {

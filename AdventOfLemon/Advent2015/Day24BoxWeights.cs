@@ -1,40 +1,16 @@
-﻿using System.Diagnostics;
-using AdventOfLemon.Data;
+﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 using Combinatorics.Collections;
 
 namespace AdventOfLemon.Advent2015;
 
-public class Day24BoxWeights
+[Puzzle(2015, 24, "Box Weights")]
+public class Day24BoxWeights : Puzzle
 {
-    private const string Sample =
-        @"1
-2
-3
-4
-5
-7
-8
-9
-10
-11";
+    public override object? PartOne() => GetMinEntanglement(AdventData2015.Day24BoxWeights);
 
-    public void Main()
-    {
-        Console.WriteLine("Day 24 Box Weights");
-        var stoppy = Stopwatch.StartNew();
-        var minEntanglement = GetMinEntanglement(AdventData2015.Day24BoxWeights);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Minimum entanglement for 3 groups: {minEntanglement} (calculated in {stoppy.ElapsedMilliseconds} ms)"
-        );
-        stoppy.Restart();
-        var minEntanglement4 = GetMinEntanglement(AdventData2015.Day24BoxWeights, 4);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Minimum entanglement for 4 groups: {minEntanglement4} (calculated in {stoppy.ElapsedMilliseconds} ms)"
-        );
-    }
+    public override object? PartTwo() => GetMinEntanglement(AdventData2015.Day24BoxWeights, 4);
 
     public long GetMinEntanglement(string input, int boxCount = 3)
     {

@@ -1,13 +1,14 @@
 ﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 
 namespace AdventOfLemon.Advent2024;
 
-public class Advent2024Solution1
+[Puzzle(2024, 1, "Location Lists")]
+public class Advent2024Solution1 : Puzzle
 {
-    public void Main()
-    {
-        GetSimilarityScore();
-    }
+    public override object? PartOne() => ChallengeOneDistance();
+
+    public override object? PartTwo() => GetSimilarityScore();
 
     public AdventDataSet adventData;
     public List<int> list1;
@@ -20,7 +21,7 @@ public class Advent2024Solution1
         list2 = adventData.list2;
     }
 
-    public void ChallengeOneDistance()
+    public int ChallengeOneDistance()
     {
         list1.Sort();
         list2.Sort();
@@ -29,14 +30,14 @@ public class Advent2024Solution1
         {
             sum += Math.Abs(list1[i] - list2[i]);
         }
-        Console.WriteLine(sum);
+        return sum;
     }
 
-    public void GetSimilarityScore()
+    public int GetSimilarityScore()
     {
         var frequency = list2.GroupBy(x => x).ToDictionary(g => g.Key, g => g.Count());
         var score = list1.Sum(x => frequency.ContainsKey(x) ? x * frequency[x] : 0);
-        Console.WriteLine(score);
+        return score;
     }
 
     public static AdventDataSet GetAdventData()

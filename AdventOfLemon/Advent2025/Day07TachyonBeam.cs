@@ -1,22 +1,18 @@
 ﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 using AdventOfLemon.Utilities.Extensions;
 
 namespace AdventOfLemon.Advent2025;
 
-public class Day07TachyonBeam
+[Puzzle(2025, 7, "Tachyon Beam")]
+public class Day07TachyonBeam : Puzzle
 {
     public int splits = 0;
 
-    public void Main()
-    {
-        Console.WriteLine("Day 7 Tachyon Beam");
-        var stopwatch = System.Diagnostics.Stopwatch.StartNew();
-        ProcessMultiBeam(AdventData2025.Day7TachyonMap);
-        ProcessBeamTimelines(AdventData2025.Day7TachyonMap);
-        stopwatch.Stop();
-        Console.WriteLine($"Execution Time: {stopwatch.ElapsedMilliseconds} ms");
-    }
+    public override object? PartOne() => ProcessMultiBeam(AdventData2025.Day7TachyonMap);
+
+    public override object? PartTwo() => ProcessBeamTimelines(AdventData2025.Day7TachyonMap);
 
     public int ProcessMultiBeam(string input)
     {
@@ -27,7 +23,6 @@ public class Day07TachyonBeam
         {
             activeBeam = ProcessMultiBeam(activeBeam, dataLine);
         }
-        Console.WriteLine($"Beam processed, total splits {splits}");
         return splits;
     }
 
@@ -54,7 +49,6 @@ public class Day07TachyonBeam
             activeBeam = ProcessTimelines(activeBeam, dataLine);
         }
         var timelines = activeBeam.Values.Sum();
-        Console.WriteLine($"Beam processed, total timelines {timelines}");
         return timelines;
     }
 

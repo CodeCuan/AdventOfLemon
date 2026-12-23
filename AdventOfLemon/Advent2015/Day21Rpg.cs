@@ -1,36 +1,31 @@
-﻿using System.Diagnostics;
-using AdventOfLemon.Data;
+﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities.Extensions;
 using Newtonsoft.Json;
 
 namespace AdventOfLemon.Advent2015;
 
-public class Day21Rpg
+[Puzzle(2015, 21, "RPG")]
+public class Day21Rpg : Puzzle
 {
     EntityBattler Boss = new();
 
-    public void Main()
+    public override object? PartOne()
     {
-        Console.WriteLine("Day 21 RPG");
-        var stoppy = Stopwatch.StartNew();
-        var bestPlayer = GetMinCostToWinPlayer(AdventData2015.Day21RpgBossJson);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Minimum cost to win: {bestPlayer.items.Sum(i => i.cost)} .(calculated in {stoppy.ElapsedMilliseconds} ms)"
+        var player = GetMinCostToWinPlayer(AdventData2015.Day21RpgBossJson);
+        Log.Info(
+            $"Player had attack {player.damage} and def {player.armor} with armour set: {string.Join(" | ", player.items)}"
         );
-        Console.WriteLine(
-            $"Player had attack {bestPlayer.damage} and def {bestPlayer.armor} with armour set: {string.Join(" | ", bestPlayer.items)}"
-        );
+        return player.items.Sum(i => i.cost);
+    }
 
-        stoppy.Restart();
-        var worstPlayer = GetMaxCostToLosePlayer(AdventData2015.Day21RpgBossJson);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Maximum cost to lose: {worstPlayer.items.Sum(i => i.cost)} .(calculated in {stoppy.ElapsedMilliseconds} ms)"
+    public override object? PartTwo()
+    {
+        var player = GetMaxCostToLosePlayer(AdventData2015.Day21RpgBossJson);
+        Log.Info(
+            $"Player had attack {player.damage} and def {player.armor} with armour set: {string.Join(" | ", player.items)}"
         );
-        Console.WriteLine(
-            $"Player had attack {worstPlayer.damage} and def {worstPlayer.armor} with armour set: {string.Join(" | ", worstPlayer.items)}"
-        );
+        return player.items.Sum(i => i.cost);
     }
 
     public int GetMinCostToWin(string bossInput)

@@ -1,16 +1,16 @@
 ﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 
 namespace AdventOfLemon.Advent2025
 {
-    public class Day05IngredientCounter
+    [Puzzle(2025, 5, "Ingredient Counter")]
+    public class Day05IngredientCounter : Puzzle
     {
-        public void Main()
-        {
-            Console.WriteLine("Day 5 Ingredient Counter");
+        public override object? PartOne() =>
             CountIngredients(AdventData2025.Day5Ranges, AdventData2025.Day5Ingredients);
-            CountRanges(AdventData2025.Day5Ranges);
-        }
+
+        public override object? PartTwo() => CountRanges(AdventData2025.Day5Ranges);
 
         public int CountIngredients(string rangesInput, string ingredientsInput)
         {
@@ -26,7 +26,6 @@ namespace AdventOfLemon.Advent2025
                 rangesList.Any(r => r.InRange(ingredient))
             );
             var freshCount = freshIngredients.Count();
-            Console.WriteLine($"Fresh Ingredients Count: {freshCount}");
             return freshCount;
         }
 
@@ -43,11 +42,7 @@ namespace AdventOfLemon.Advent2025
                     ranges.Add(range);
                 }
             }
-            var totalCount = ranges.Sum(r => r.Count);
-            Console.WriteLine($"Fresh Ingredients Range Count: {totalCount}");
-            totalCount = ranges.Where(r => !r.deadRange).Sum(r => r.Count);
-            Console.WriteLine($"Fresh Ingredients Range Count: {totalCount}");
-            return totalCount;
+            return ranges.Where(r => !r.deadRange).Sum(r => r.Count);
         }
 
         private void ProcessRanges(IEnumerable<Range> ranges, Range newRange)

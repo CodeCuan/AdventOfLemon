@@ -1,51 +1,19 @@
-﻿using System.Diagnostics;
-using AdventOfLemon.Constants;
+﻿using AdventOfLemon.Constants;
 using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 using AdventOfLemon.Utilities.DataStructures;
 using static AdventOfLemon.Utilities.DataStructures.Coordinate2D;
 
 namespace AdventOfLemon.Advent2025;
 
-public class Day09RedCarpet
+[Puzzle(2025, 9, "Red Carpet")]
+public class Day09RedCarpet : Puzzle
 {
-    public void Main()
-    {
-        Console.WriteLine("Day9RedCarpet");
-        var stoppy = Stopwatch.StartNew();
-        var largestRectangle = GetLargestRectangle(AdventData2025.Day9RedCarpets);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"The largest rectangle area is: {largestRectangle}. Solved in {stoppy.ElapsedMilliseconds} ms"
-        );
-        stoppy = Stopwatch.StartNew();
-        var largestFullRectangle = GetLargestFullRectangle(
-            @"1,1
-7,1
-11,1
-11,7
-9,7
-9,5
-2,5
-2,3
-7,3
-20,7
-11,20
-20,20,
-22,22,
-22,20,
-20,22,
-24,20
-24,22"
-        );
-        if (largestFullRectangle != 24 && false)
-            throw new Exception("Largest rect was {largestFullRectangle}");
-        largestFullRectangle = GetLargestFullRectangle(AdventData2025.Day9RedCarpets, false);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"The largest full rectangle area is: {largestFullRectangle}. Solved in {stoppy.ElapsedMilliseconds} ms"
-        );
-    }
+    public override object? PartOne() => GetLargestRectangle(AdventData2025.Day9RedCarpets);
+
+    public override object? PartTwo() =>
+        GetLargestFullRectangle(AdventData2025.Day9RedCarpets, false);
 
     public long GetLargestRectangle(string input)
     {
@@ -74,7 +42,8 @@ public class Day09RedCarpet
             Dictionary<Coordinate2D.CoordinateKey, CarpetCoordinate2D> coordinateMap = new();
             foreach (var rectangle in validRectangles)
                 rectangle.PaintCoordinates(coordinateMap);
-            Console.WriteLine($"Logging chain {chain}");
+            if (Log.IsDebugEnabled)
+                Log.Debug($"Logging chain {chain}");
             Paint(coordinateMap, paint);
             var bigRectangle = FindBiggestFullRectangle(validRectangles, coordinateMap);
             rectangleAreas.Add(bigRectangle.Area);
@@ -312,7 +281,7 @@ public class Day09RedCarpet
                     line += "X";
                 }
             }
-            Console.WriteLine(line);
+            Log.Debug(line);
         }
     }
 

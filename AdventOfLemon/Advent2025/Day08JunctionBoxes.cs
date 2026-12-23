@@ -1,31 +1,20 @@
-﻿using System.Diagnostics;
-using AdventOfLemon.Data;
+﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 using AdventOfLemon.Utilities.DataStructures;
 using AdventOfLemon.Utilities.Extensions;
 
 namespace AdventOfLemon.Advent2025;
 
-public class Day08JunctionBoxes
+[Puzzle(2025, 8, "Junction Boxes")]
+public class Day08JunctionBoxes : Puzzle
 {
     List<Coordinate3D> Coordinates = [];
 
-    public void Main()
-    {
-        Console.WriteLine("Day8JunctionBoxes");
-        var stoppy = Stopwatch.StartNew();
-        var circuitSize = CheckThreeLargestCircuits(AdventData2025.Day8JunctionBoxes, 1000);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Three largest circuits multiplied size: {circuitSize}. Solved in {stoppy.ElapsedMilliseconds} ms"
-        );
-        stoppy = Stopwatch.StartNew();
-        var wallDistance = CheckWallDistance(AdventData2025.Day8JunctionBoxes);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"The wall distance product is: {wallDistance}. Solved in {stoppy.ElapsedMilliseconds} ms"
-        );
-    }
+    public override object? PartOne() =>
+        CheckThreeLargestCircuits(AdventData2025.Day8JunctionBoxes, 1000);
+
+    public override object? PartTwo() => CheckWallDistance(AdventData2025.Day8JunctionBoxes);
 
     public int CheckThreeLargestCircuits(string input, int connectionCount)
     {

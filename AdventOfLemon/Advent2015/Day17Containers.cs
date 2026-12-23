@@ -1,29 +1,15 @@
 ﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 
 namespace AdventOfLemon.Advent2015;
 
-public class Day17Containers
+[Puzzle(2015, 17, "Containers")]
+public class Day17Containers : Puzzle
 {
-    private const string sample =
-        @"20
-15
-10
-5
-5";
-    private bool log = false;
+    public override object? PartOne() => GetCombinationCount(AdventData2015.Day17Containers, 150);
 
-    public void Main()
-    {
-        Console.WriteLine("Day 17 Containers");
-        var combinations = GetCombinationCount(AdventData2015.Day17Containers, 150);
-        Console.WriteLine($"Total combinations to reach 150 liters: {combinations}");
-
-        var minCombinations = CountCombinationsMin(AdventData2015.Day17Containers, 150);
-        Console.WriteLine($"Total combinations to reach 150 liters: {minCombinations}");
-        log = true;
-        GetCombinationCount(sample, 25);
-    }
+    public override object? PartTwo() => CountCombinationsMin(AdventData2015.Day17Containers, 150);
 
     public int GetCombinationCount(string input, int targetVolume)
     {
@@ -42,8 +28,8 @@ public class Day17Containers
         var combinations = GetAllCombinations(containers, targetVolume, []).ToList();
         foreach (var combi in combinations)
         {
-            if (log)
-                Console.WriteLine(string.Join(", ", combi));
+            if (Log.IsDebugEnabled)
+                Log.Debug(string.Join(", ", combi));
         }
         return combinations.Count;
     }

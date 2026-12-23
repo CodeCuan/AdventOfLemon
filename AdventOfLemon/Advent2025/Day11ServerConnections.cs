@@ -1,24 +1,15 @@
-﻿using System.Diagnostics;
-using AdventOfLemon.Data;
+﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 
 namespace AdventOfLemon.Advent2025;
 
-public class Day11ServerConnections
+[Puzzle(2025, 11, "Server Connections")]
+public class Day11ServerConnections : Puzzle
 {
-    public void Main()
-    {
-        var stoppy = Stopwatch.StartNew();
-        var paths = GetPaths(AdventData2025.Day11ServerConnections);
-        stoppy.Stop();
-        Console.WriteLine($"Paths from me to out: {paths} . Took {stoppy.ElapsedMilliseconds} ms");
-        stoppy = Stopwatch.StartNew();
-        paths = GetPathsDacFft(AdventData2025.Day11ServerConnections);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Paths from svr to out with dac/fft: {paths} . Took {stoppy.ElapsedMilliseconds} ms"
-        );
-    }
+    public override object? PartOne() => GetPaths(AdventData2025.Day11ServerConnections);
+
+    public override object? PartTwo() => GetPathsDacFft(AdventData2025.Day11ServerConnections);
 
     public long GetPaths(string input)
     {

@@ -1,27 +1,15 @@
-﻿using System.Diagnostics;
-using AdventOfLemon.Data;
+﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities.DataStructures;
 
 namespace AdventOfLemon.Advent2015;
 
-public class Day03Routes
+[Puzzle(2015, 3, "Routes")]
+public class Day03Routes : Puzzle
 {
-    public void Main()
-    {
-        Console.WriteLine("Day 3 Routes");
-        var stoppy = Stopwatch.StartNew();
-        var houses = CountHouses(AdventData2015.Day3Routes);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Houses receiving at least one present: {houses} . Took {stoppy.ElapsedMilliseconds} ms"
-        );
-        stoppy.Restart();
-        var roboHouses = CountHousesWithRobo(AdventData2015.Day3Routes);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Houses receiving at least one present with Robo-Santa: {roboHouses} . Took {stoppy.ElapsedMilliseconds} ms"
-        );
-    }
+    public override object? PartOne() => CountHouses(AdventData2015.Day3Routes);
+
+    public override object? PartTwo() => CountHousesWithRobo(AdventData2015.Day3Routes);
 
     public int CountHouses(string input)
     {

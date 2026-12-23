@@ -1,35 +1,35 @@
 ﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 
 namespace AdventOfLemon.Advent2025;
 
-public class Day04PaperMapper
+[Puzzle(2025, 4, "Paper Mapper")]
+public class Day04PaperMapper : Puzzle
 {
     private const char roll = '@';
     List<List<char>> rolls = [];
     int width;
     int height;
-    bool logRolls = false;
 
-    public void Main()
+    public override object? PartOne() => ParseRollsAvailable(AdventData2025.Day4Map, false);
+
+    public override object? PartTwo() => ParseRollsAvailable(AdventData2025.Day4Map, true);
+
+    private void LogRolls()
     {
-        Console.WriteLine("Day 4 Paper Mapper");
-        logRolls = true;
-        //ParseRollsAvailable(sampleInput, true);
-        var total = ParseRollsAvailable(AdventData2025.Day4Map, true);
-        Console.WriteLine($"Total Removable Rolls: {total}");
+        if (!Log.IsDebugEnabled)
+            return;
+        foreach (var row in rolls)
+        {
+            Log.Debug(string.Join("", row));
+        }
     }
 
     public int ParseRollsAvailable(string input, bool recursive)
     {
         rolls = DataParser.ParseDataIntoString(input);
-        if (logRolls)
-        {
-            foreach (var row in rolls)
-            {
-                Console.WriteLine(string.Join("", row));
-            }
-        }
+        LogRolls();
         return ParseRollsAvailable(rolls, recursive);
     }
 
@@ -56,14 +56,8 @@ public class Day04PaperMapper
                 }
             }
         }
-        Console.WriteLine($"Removable Rolls pass {passNumber}: {removableRolls}");
-        if (logRolls)
-        {
-            foreach (var row in rolls)
-            {
-                Console.WriteLine(string.Join("", row));
-            }
-        }
+        Log.Debug($"Removable Rolls pass {passNumber}: {removableRolls}");
+        LogRolls();
         if (removableRolls > 0 && recursive)
         {
             removableRolls += ParseRollsAvailable(input, true, passNumber + 1);

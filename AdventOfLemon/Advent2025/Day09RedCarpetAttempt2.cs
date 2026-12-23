@@ -1,5 +1,5 @@
-﻿using System.Diagnostics;
-using AdventOfLemon.Data;
+﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 using AdventOfLemon.Utilities.DataStructures;
 using AdventOfLemon.Utilities.Extensions;
@@ -7,7 +7,8 @@ using SkiaSharp;
 
 namespace AdventOfLemon.Advent2025;
 
-public class Day09RedCarpetAttempt2
+[Puzzle(2025, 9, "Red Carpet (attempt 2)")]
+public class Day09RedCarpetAttempt2 : Puzzle
 {
     const string sampleData =
         @"7,1
@@ -63,32 +64,15 @@ public class Day09RedCarpetAttempt2
 65,50
 75,50";
 
-    public void Main()
+    public override object? PartTwo()
     {
-        long largestFullRectangle;
-        Console.WriteLine("Day9RedCarpet");
-        var stoppy = Stopwatch.StartNew();
-        strokeWidth = 1;
-
-        //largestFullRectangle = GetLargestRectangle(mySample, runLabel: "Sample");
-        // Console.WriteLine($"sample rectangle size {largestFullRectangle}");
         strokeWidth = 10;
-        //if (largestFullRectangle != 24 && false)
-        //    throw new Exception("Largest rect was {largestFullRectangle}");
         scale = .1;
         bestRectangle = new Rectangle2D(
             new Coordinate2D("94523,48719"),
             new Coordinate2D("4733,32241")
         );
-        largestFullRectangle = GetLargestRectangle(
-            AdventData2025.Day9RedCarpets,
-            false,
-            runLabel: "big"
-        );
-        stoppy.Stop();
-        Console.WriteLine(
-            $"The largest full rectangle area is: {largestFullRectangle}. Solved in {stoppy.ElapsedMilliseconds} ms"
-        );
+        return GetLargestRectangle(AdventData2025.Day9RedCarpets, false, runLabel: "big");
     }
 
     Rectangle2D? bestRectangle = null;
@@ -109,7 +93,7 @@ public class Day09RedCarpetAttempt2
         this.runLabel = runLabel;
         this.log = log;
         InitData(input);
-        Console.WriteLine($"init data complete, processing lines into shapes");
+        Log.Debug($"init data complete, processing lines into shapes");
         var rectangle = new Rectangle2D(
             new Coordinate2D("5991,68827"),
             new Coordinate2D("94523,50049")
@@ -124,10 +108,10 @@ public class Day09RedCarpetAttempt2
 
         ProcessLinesIntoShapes();
         OutputShapes();
-        Console.WriteLine($"Lines processed into shapes, finding potential rectangles");
+        Log.Debug($"Lines processed into shapes, finding potential rectangles");
         var rectangles = GetRectangles();
         rectangles = rectangles.OrderByDescending(r => r.area).ToList();
-        Console.WriteLine($"Rectangles processed - finding largest valid rectangle");
+        Log.Debug($"Rectangles processed - finding largest valid rectangle");
         var largestValidRectangle = FindValidRectangle(rectangles);
 
         return largestValidRectangle.area;
@@ -139,12 +123,11 @@ public class Day09RedCarpetAttempt2
         {
             foreach (var shape in shapes)
             {
-                if (shape.ContainsRectangle(rect))
+                if (shape.ContainsRectangle(rect, Log))
                 {
                     DrawRectangleInShape(shape, rect);
                     return rect;
                 }
-                // Console.WriteLine($"Rectangle {rect} invalid");
             }
         }
         throw new Exception("No rectangles are in shapes");
@@ -176,7 +159,7 @@ public class Day09RedCarpetAttempt2
         {
             if (xCoord == nextCheckpoint)
             {
-                Console.WriteLine($"Processed data {xCoord} / {rangeEnd}");
+                Log.Debug($"Processed data {xCoord} / {rangeEnd}");
                 nextCheckpoint += checkpointWidth;
             }
             if (verticalLines.TryGetValue(xCoord, out var verticalLine))
@@ -317,7 +300,7 @@ public class Day09RedCarpetAttempt2
             return false;
         }
 
-        internal bool ContainsRectangle(Rectangle2D rect)
+        internal bool ContainsRectangle(Rectangle2D rect, IPuzzleLog log)
         {
             verticalLinesIndexed ??= verticalLines.ToDictionary(vl => vl.X, vl => vl);
             foreach (long x in rect.GetXCoords())
@@ -327,7 +310,7 @@ public class Day09RedCarpetAttempt2
                 if (!xLine.Contains(rect.y1) || !xLine.Contains(rect.y2))
                     return false;
             }
-            Console.WriteLine($"Rect has valid corners: {rect}");
+            log.Debug($"Rect has valid corners: {rect}");
 
             for (long x = rect.x1; x <= rect.x2; x++)
             {
@@ -486,10 +469,8 @@ public class Day09RedCarpetAttempt2
     #region visualisation
     private void DrawRectangleInShape(Shape shape, Rectangle2D rect)
     {
-        Console.WriteLine($"Valid rectangle was found: {rect}");
-        Console.WriteLine(
-            $"In shape: {shape.verticalLines.First()} - {shape.verticalLines.Last()}"
-        );
+        Log.Debug($"Valid rectangle was found: {rect}");
+        Log.Debug($"In shape: {shape.verticalLines.First()} - {shape.verticalLines.Last()}");
         OutputShape("RectangleInShape", [], shape.verticalLines, [], rect, logFull: true);
     }
 
@@ -501,7 +482,7 @@ public class Day09RedCarpetAttempt2
             counter++;
             if (counter > 10)
             {
-                Console.WriteLine($"First ten shapes drawn, quitting draw operations");
+                Log.Debug($"First ten shapes drawn, quitting draw operations");
                 return;
             }
             var shapeLabel = $"Shape_{counter}";
@@ -530,7 +511,7 @@ public class Day09RedCarpetAttempt2
         var yMax = redCarpetByY.Keys.Max();
         var width = (int)((xMax + 1) * scale);
         var height = (int)((yMax + 1) * scale);
-        Console.WriteLine($"Drawing {label} image");
+        Log.Debug($"Drawing {label} image");
         using var surface = SKSurface.Create(new SKImageInfo(width, height));
         var canvas = surface.Canvas;
 
@@ -546,12 +527,12 @@ public class Day09RedCarpetAttempt2
             Style = SKPaintStyle.Stroke,
         };
 
-        Console.WriteLine("Drawing Horizontal Lines");
+        Log.Debug("Drawing Horizontal Lines");
         foreach (var hLine in horizontalLines)
         {
             canvas.DrawLine(hLine.XStart, hLine.Y, hLine.XEnd, hLine.Y, greenPaint);
         }
-        Console.WriteLine("Drawing Vertical Lines");
+        Log.Debug("Drawing Vertical Lines");
         foreach (var vLine in verticalLines)
         {
             canvas.DrawLine(vLine.X, vLine.YStart, vLine.X, vLine.YEnd, greenPaint);

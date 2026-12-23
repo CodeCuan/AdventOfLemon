@@ -1,23 +1,18 @@
 ﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 
 namespace AdventOfLemon.Advent2024;
 
-public class Advent2024Solution2
+[Puzzle(2024, 2, "Safe Reports")]
+public class Advent2024Solution2 : Puzzle
 {
-    public List<List<int>> data = [];
+    public override object? PartOne() => LoadReports().Count(IsSafeReportBasic);
 
-    public void Main()
-    {
-        data = DataParser.ParseDataIntoIntLists(AdventData2024.PuzzleTwoReportData);
-        CountSafeReports();
-    }
+    public override object? PartTwo() => LoadReports().Count(IsSafeReport);
 
-    public void CountSafeReports()
-    {
-        var safeReports = data.Count(IsSafeReport);
-        Console.WriteLine(safeReports);
-    }
+    private static List<List<int>> LoadReports() =>
+        DataParser.ParseDataIntoIntLists(AdventData2024.PuzzleTwoReportData);
 
     public bool IsSafeReportBasic(List<int> report)
     {

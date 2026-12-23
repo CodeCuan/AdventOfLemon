@@ -1,32 +1,24 @@
-﻿using System.Diagnostics;
-using AdventOfLemon.Data;
+﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 
 namespace AdventOfLemon.Advent2015;
 
-public class Day22WizardBattle
+[Puzzle(2015, 22, "Wizard Battle")]
+public class Day22WizardBattle : Puzzle
 {
-    public void Main()
+    public override object? PartOne()
     {
-        Console.WriteLine("Day 22 Wizard Battle");
-        var stoppy = Stopwatch.StartNew();
-        var cheapestBattle = GetCheapestBattle();
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Cheapest battle costs {cheapestBattle.GetMpSpent()} mana. (calculated in {stoppy.ElapsedMilliseconds} ms)"
-        );
-        Console.WriteLine(
-            $"Spells used: {string.Join(", ", cheapestBattle.usedSpells.Select(s => s.name))}"
-        );
-        stoppy.Restart();
-        var hardCheapestBattle = GetCheapestBattle(true);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Cheapest hard mode battle costs {hardCheapestBattle.GetMpSpent()} mana. (calculated in {stoppy.ElapsedMilliseconds} ms)"
-        );
-        Console.WriteLine(
-            $"Spells used: {string.Join(", ", hardCheapestBattle.usedSpells.Select(s => s.name))}"
-        );
-        hardCheapestBattle.LogBattle();
+        var battle = GetCheapestBattle();
+        Log.Info($"Spells used: {string.Join(", ", battle.usedSpells.Select(s => s.name))}");
+        return battle.GetMpSpent();
+    }
+
+    public override object? PartTwo()
+    {
+        var battle = GetCheapestBattle(hardMode: true);
+        Log.Info($"Spells used: {string.Join(", ", battle.usedSpells.Select(s => s.name))}");
+        battle.LogBattle(Log);
+        return battle.GetMpSpent();
     }
 
     private Battle GetCheapestBattle(bool hardMode = false)
@@ -169,7 +161,7 @@ public class Day22WizardBattle
             return usedSpells.Sum(us => us.cost);
         }
 
-        public void LogBattle()
+        public void LogBattle(IPuzzleLog log)
         {
             var battle = new Battle();
             int roundNo = 0;
@@ -177,13 +169,13 @@ public class Day22WizardBattle
             {
                 roundNo++;
                 battle.TryDoPlayerTurnAndAddSpell(spell);
-                Console.WriteLine(
+                log.Debug(
                     $"R{roundNo} {spell.name}: {battle.PlayerStatus.hitPoints} hp, {battle.PlayerStatus.armor} armor, {battle.PlayerStatus.manaPoints} mana. Boss at {battle.boss.hp}. Effects {string.Join(", ", battle.activeEffects.Select(kvp => $"{kvp.Key.name}:{kvp.Value}"))}"
                 );
                 roundNo++;
                 if (battle.boss.hp > 0)
                     battle.DoBossRound();
-                Console.WriteLine(
+                log.Debug(
                     $"R{roundNo} Boss: {battle.PlayerStatus.hitPoints} hp, {battle.PlayerStatus.armor} armor, {battle.PlayerStatus.manaPoints} mana. Boss at {battle.boss.hp}. Effects {string.Join(", ", battle.activeEffects.Select(kvp => $"{kvp.Key.name}:{kvp.Value}"))}"
                 );
             }

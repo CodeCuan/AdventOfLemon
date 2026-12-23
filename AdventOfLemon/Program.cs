@@ -1,13 +1,4 @@
-using AdventOfLemon.Advent2026;
-using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 
-try
-{
-    Day1Crates solution = new();
-    await solution.Main();
-}
-catch (PuzzleInputException ex)
-{
-    Console.Error.WriteLine(ex.Message);
-    Environment.ExitCode = 1;
-}
+var catalog = PuzzleCatalog.FromAssembly(typeof(Puzzle).Assembly);
+return PuzzleApp.Run(args, catalog, Console.Out, Console.Error);

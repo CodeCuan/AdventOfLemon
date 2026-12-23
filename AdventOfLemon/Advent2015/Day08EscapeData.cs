@@ -1,30 +1,17 @@
-﻿using System.Diagnostics;
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 
 namespace AdventOfLemon.Advent2015;
 
-public class Day08EscapeData
+[Puzzle(2015, 8, "Escape Data")]
+public class Day08EscapeData : Puzzle
 {
-    private const string sampleFile = "Day08DataSample.txt";
     private const string dataFile = "Day08DataInput.txt";
 
-    public void Main()
-    {
-        Console.WriteLine("Day 8 Escape Data");
-        var stoppy = Stopwatch.StartNew();
-        var charCount = EvaluateLinesFromFile(dataFile, false);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Sample - Total characters of code - characters in memory: {charCount} . Took {stoppy.ElapsedMilliseconds} ms"
-        );
-        stoppy.Restart();
-        var invertedCharCount = EvaluateLinesFromFile(dataFile, true);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Sample - Total characters to represent escaped strings - original code characters: {invertedCharCount} . Took {stoppy.ElapsedMilliseconds} ms"
-        );
-    }
+    public override object? PartOne() => EvaluateLinesFromFile(dataFile, false);
+
+    public override object? PartTwo() => EvaluateLinesFromFile(dataFile, true);
 
     public int EvaluateLinesFromFile(string file, bool invert)
     {

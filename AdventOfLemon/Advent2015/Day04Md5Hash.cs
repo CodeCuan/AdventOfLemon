@@ -1,29 +1,17 @@
-﻿using System.Diagnostics;
-using System.Security.Cryptography;
+﻿using System.Security.Cryptography;
 using System.Text;
+using AdventOfLemon.Framework;
 
 namespace AdventOfLemon.Advent2015;
 
-public class Day04Md5Hash
+[Puzzle(2015, 4, "MD5 Hashes")]
+public class Day04Md5Hash : Puzzle
 {
-    public void Main()
-    {
-        Console.WriteLine("Day 4 MD5 Hashes");
-        var input = "yzbqklnj";
-        var stoppy = Stopwatch.StartNew();
-        var lowestNum = FindLowestNumberWithMd5Zeros(input, 5);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Input: {input}, has loweset number for 5: {lowestNum} . Took {stoppy.ElapsedMilliseconds} ms"
-        );
+    private const string Input = "yzbqklnj";
 
-        stoppy.Restart();
-        lowestNum = FindLowestNumberWithMd5Zeros(input, 6);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Input: {input}, has loweset number for 6: {lowestNum} . Took {stoppy.ElapsedMilliseconds} ms"
-        );
-    }
+    public override object? PartOne() => FindLowestNumberWithMd5Zeros(Input, 5);
+
+    public override object? PartTwo() => FindLowestNumberWithMd5Zeros(Input, 6);
 
     public int FindLowestNumberWithMd5Zeros(string key, int zeroes)
     {

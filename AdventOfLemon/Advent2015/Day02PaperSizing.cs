@@ -1,20 +1,23 @@
 ﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 using AdventOfLemon.Utilities.DataStructures;
 
 namespace AdventOfLemon.Advent2015;
 
-public class Day02PaperSizing
+[Puzzle(2015, 2, "Paper Sizing")]
+public class Day02PaperSizing : Puzzle
 {
-    public void Main()
+    public override object? PartOne()
     {
-        Console.WriteLine("Day 2 Paper Sizing");
         InitPoints(AdventData2015.Day2PaperSizes);
-        var sampleArea = GetSurfaceArea();
-        Console.WriteLine($"Sample Total Surface Area: {sampleArea}");
+        return GetSurfaceArea();
+    }
 
-        var ribbonLength = GetRibbonLength();
-        Console.WriteLine($"Sample Total Ribbon Length: {ribbonLength}");
+    public override object? PartTwo()
+    {
+        InitPoints(AdventData2015.Day2PaperSizes);
+        return GetRibbonLength();
     }
 
     IList<Coordinate3D> points = [];

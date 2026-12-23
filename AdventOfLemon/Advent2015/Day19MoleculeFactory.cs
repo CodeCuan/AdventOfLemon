@@ -1,46 +1,24 @@
 ﻿using System.Text.RegularExpressions;
 using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 using AdventOfLemon.Utilities.Extensions;
 
 namespace AdventOfLemon.Advent2015;
 
-public class Day19MoleculeFactory
+[Puzzle(2015, 19, "Molecule Factory")]
+public class Day19MoleculeFactory : Puzzle
 {
-    public void Main()
-    {
-        CountMinTransformsBasic(
-            SampleData.SampleMolecule,
-            SampleData.SampleTransformers,
-            log: true
-        );
-        Console.WriteLine("Day 19 Molecule Factory");
-        var stoppy = System.Diagnostics.Stopwatch.StartNew();
-        var distinctCount = CountDistinct(
-            AdventData2015.Day19InitialState,
-            AdventData2015.Day19Transformers
-        );
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Distinct molecule count: {distinctCount} (calculated in {stoppy.ElapsedMilliseconds} ms)"
-        );
-        stoppy.Restart();
-        var minTransforms = CountMinTransformsBasic(
-            AdventData2015.Day19InitialState,
-            AdventData2015.Day19Transformers
-        );
-        stoppy.Stop();
+    public override object? PartOne() =>
+        CountDistinct(AdventData2015.Day19InitialState, AdventData2015.Day19Transformers);
 
-        Console.WriteLine(
-            $"Minimum transforms to reach 'e': {minTransforms} (calculated in {stoppy.ElapsedMilliseconds} ms)"
-        );
-    }
+    public override object? PartTwo() =>
+        CountMinTransformsBasic(AdventData2015.Day19InitialState, AdventData2015.Day19Transformers);
 
     public int CountMinTransformsBasic(
         string currentMolecule,
         string transformers,
-        string destination = "e",
-        bool log = false
+        string destination = "e"
     )
     {
         var moleculeTransformers = DataParser
@@ -51,8 +29,8 @@ public class Day19MoleculeFactory
         int transformationNo = 0;
         while (true)
         {
-            if (log)
-                Console.WriteLine($"{transformationNo}: {currentMolecule}");
+            if (Log.IsDebugEnabled)
+                Log.Debug($"{transformationNo}: {currentMolecule}");
             transformationNo++;
             bool foundMatch = false;
             foreach (
@@ -137,16 +115,5 @@ public class Day19MoleculeFactory
             }
             ;
         }
-    }
-
-    private static class SampleData
-    {
-        public const string SampleMolecule = @"HOH";
-        public const string SampleTransformers =
-            @"e => H
-e => O
-H => HO
-H => OH
-O => HH";
     }
 }

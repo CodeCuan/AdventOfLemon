@@ -1,28 +1,18 @@
 ﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 
 namespace AdventOfLemon.Advent2015;
 
-public class Day23MyComputer
+[Puzzle(2015, 23, "My Computer")]
+public class Day23MyComputer : Puzzle
 {
-    public void Main()
-    {
-        Console.WriteLine("Day 23 My Computer");
-        var stoppy = System.Diagnostics.Stopwatch.StartNew();
-        var registerBValue = GetRegisterBValue(AdventData2015.Day23Instructions);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Register B value: {registerBValue} (calculated in {stoppy.ElapsedMilliseconds} ms)"
-        );
-        stoppy.Restart();
-        registerBValue = GetRegisterBValue(AdventData2015.Day23Instructions, initialRegisterA: 1);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Register B value with initial A=1: {registerBValue} (calculated in {stoppy.ElapsedMilliseconds} ms)"
-        );
-    }
+    public override object? PartOne() => GetRegisterBValue(AdventData2015.Day23Instructions);
 
-    public long GetRegisterBValue(string input, int initialRegisterA = 0, bool log = false)
+    public override object? PartTwo() =>
+        GetRegisterBValue(AdventData2015.Day23Instructions, initialRegisterA: 1);
+
+    public long GetRegisterBValue(string input, int initialRegisterA = 0)
     {
         var instructions = DataParser
             .SplitLines(input)
@@ -30,7 +20,7 @@ public class Day23MyComputer
             .ToList();
         MyComputer myComputer = new();
         myComputer.Register["A"] = initialRegisterA;
-        myComputer.ProcessInstructions(instructions, log);
+        myComputer.ProcessInstructions(instructions, Log);
         return myComputer.Register["B"];
     }
 
@@ -44,7 +34,7 @@ public class Day23MyComputer
 
         internal void ProcessInstructions(
             List<Instruction> instructions,
-            bool log,
+            IPuzzleLog log,
             int maxOperations = -1
         )
         {
@@ -53,8 +43,8 @@ public class Day23MyComputer
                 maxOperations--;
                 var instruction = instructions[i];
                 var jumps = ProcessInstruction(instruction);
-                if (log)
-                    Console.WriteLine(
+                if (log.IsDebugEnabled)
+                    log.Debug(
                         $"{i} -> {i + jumps} Executed {instruction}, A={Register["A"]}, B={Register["B"]}"
                     );
                 i += jumps;

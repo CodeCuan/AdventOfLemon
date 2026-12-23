@@ -1,23 +1,14 @@
-﻿using System.Diagnostics;
-using AdventOfLemon.Data;
+﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 
 namespace AdventOfLemon.Advent2015;
 
-public class Day01ApartmentSize
+[Puzzle(2015, 1, "Apartment Size")]
+public class Day01ApartmentSize : Puzzle
 {
-    public void Main()
-    {
-        var stoppy = Stopwatch.StartNew();
-        var floorSize = CalculateApartmentSize(AdventData2015.Day1Apartment);
-        var basementEntry = CalculateBasementEntry(AdventData2015.Day1Apartment);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Day 1 Apartment Size: {floorSize} (Execution Time: {stoppy.ElapsedMilliseconds} ms)"
-        );
-        Console.WriteLine(
-            $"Day 1 Basement Entry Position: {basementEntry} (Execution Time: {stoppy.ElapsedMilliseconds} ms)"
-        );
-    }
+    public override object? PartOne() => CalculateApartmentSize(AdventData2015.Day1Apartment);
+
+    public override object? PartTwo() => CalculateBasementEntry(AdventData2015.Day1Apartment);
 
     public int CalculateApartmentSize(string input)
     {

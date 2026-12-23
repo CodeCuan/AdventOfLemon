@@ -1,28 +1,19 @@
-﻿using System.Diagnostics;
-using AdventOfLemon.Data;
+﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 using AdventOfLemon.Utilities.Extensions;
 using Google.OrTools.LinearSolver;
 
 namespace AdventOfLemon.Advent2025;
 
-public class Day10SwitchLights
+[Puzzle(2025, 10, "Switch Lights")]
+public class Day10SwitchLights : Puzzle
 {
-    public void Main()
-    {
-        var stoppy = Stopwatch.StartNew();
-        var totalSum = GetTotalSwitchCountForLines(AdventData2025.Day10SwitchDiagrams);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Total count is {totalSum}, took {stoppy.ElapsedMilliseconds} ms to calculate"
-        );
-        stoppy = Stopwatch.StartNew();
-        totalSum = GetTotalSwitchCountForLines(AdventData2025.Day10SwitchDiagrams, true);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Total voltage count is {totalSum}, took {stoppy.ElapsedMilliseconds} ms to calculate"
-        );
-    }
+    public override object? PartOne() =>
+        GetTotalSwitchCountForLines(AdventData2025.Day10SwitchDiagrams);
+
+    public override object? PartTwo() =>
+        GetTotalSwitchCountForLines(AdventData2025.Day10SwitchDiagrams, true);
 
     public int GetTotalSwitchCountForLines(string line, bool checkVoltage = false)
     {
@@ -39,7 +30,7 @@ public class Day10SwitchLights
     {
         var lightConfig = new LightConfig(line);
         if (checkVoltage)
-            return lightConfig.GetValidVoltageCombination();
+            return lightConfig.GetValidVoltageCombination(Log);
         else
             return lightConfig.GetValidCombination();
     }
@@ -83,7 +74,7 @@ public class Day10SwitchLights
             return true;
         }
 
-        public int GetValidVoltageCombination()
+        public int GetValidVoltageCombination(IPuzzleLog log)
         {
             Solver solver = Solver.CreateSolver("SCIP");
             Objective objective = solver.Objective();
@@ -114,7 +105,7 @@ public class Day10SwitchLights
             }
             var resultStatus = solver.Solve();
             var totalSum = (int)buttonVariables.Sum(bVar => bVar.SolutionValue());
-            Console.WriteLine(
+            log.Debug(
                 $"solution = {totalSum}: {string.Join(", ", buttonVariables.Select(bv =>
                 $"{bv.Name()}={bv.SolutionValue()}"
             ))}"

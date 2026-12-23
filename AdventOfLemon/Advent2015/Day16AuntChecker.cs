@@ -1,10 +1,12 @@
 ﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 using AdventOfLemon.Utilities.DataStructures;
 
 namespace AdventOfLemon.Advent2015;
 
-public class Day16AuntChecker
+[Puzzle(2015, 16, "Aunt Checker")]
+public class Day16AuntChecker : Puzzle
 {
     public Day16AuntChecker()
     {
@@ -33,12 +35,7 @@ perfumes: 1";
 
     public Dictionary<string, int> Requirements = [];
 
-    public void Main()
-    {
-        Console.WriteLine("Day 16 Aunt Checker");
-        var aunt = GetAuntNumber(AdventData2015.Day16AuntChecker);
-        Console.WriteLine($"The correct aunt number is {aunt}");
-    }
+    public override object? PartOne() => GetAuntNumber(AdventData2015.Day16AuntChecker);
 
     public int GetAuntNumber(string input)
     {
@@ -56,7 +53,7 @@ perfumes: 1";
 
             if (AuntMatchesReqs(auntData))
             {
-                Console.WriteLine($"Aunt {auntNumber} matches requirements ({aunt})");
+                Log.Info($"Aunt {auntNumber} matches requirements ({aunt})");
                 return auntNumber;
             }
         }

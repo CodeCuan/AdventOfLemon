@@ -1,26 +1,16 @@
-﻿using System.Diagnostics;
-using AdventOfLemon.Data;
+﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 using AdventOfLemon.Utilities.DataStructures;
 
 namespace AdventOfLemon.Advent2015;
 
-public class Day06Lights
+[Puzzle(2015, 6, "Lights")]
+public class Day06Lights : Puzzle
 {
-    public void Main()
-    {
-        Console.WriteLine("Day 6 Lights");
-        var stoppy = Stopwatch.StartNew();
-        var lights = CountLights(AdventData2015.Day6LightToggles, false);
-        stoppy.Stop();
-        Console.WriteLine($"Number of lights on: {lights} . Took {stoppy.ElapsedMilliseconds} ms");
-        stoppy.Restart();
-        var lightsAdvanced = CountLights(AdventData2015.Day6LightToggles, true);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Total brightness of lights: {lightsAdvanced} . Took {stoppy.ElapsedMilliseconds} ms"
-        );
-    }
+    public override object? PartOne() => CountLights(AdventData2015.Day6LightToggles, false);
+
+    public override object? PartTwo() => CountLights(AdventData2015.Day6LightToggles, true);
 
     public DefaultDictionary<Coordinate2D.CoordinateKey, bool> lights = new();
     public DefaultDictionary<Coordinate2D.CoordinateKey, int> lights2 = new();

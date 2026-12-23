@@ -1,23 +1,16 @@
-﻿using System.Diagnostics;
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
+using AdventOfLemon.Framework;
 
 namespace AdventOfLemon.Advent2015
 {
-    public class Day11PasswordGenerator
+    [Puzzle(2015, 11, "Password Generator")]
+    public class Day11PasswordGenerator : Puzzle
     {
-        public void Main()
-        {
-            string initialPassword = "hxbxwxba";
-            Stopwatch stoppy = Stopwatch.StartNew();
-            for (int i = 0; i < 20; i++)
-            {
-                initialPassword = GetNextPassword(initialPassword);
-                Console.WriteLine(
-                    $"Next valid password: {initialPassword} took {stoppy.ElapsedMilliseconds} ms"
-                );
-                stoppy.Restart();
-            }
-        }
+        private const string CurrentPassword = "hxbxwxba";
+
+        public override object? PartOne() => GetNextPassword(CurrentPassword);
+
+        public override object? PartTwo() => GetNextPassword(GetNextPassword(CurrentPassword));
 
         public string GetNextPassword(string input)
         {

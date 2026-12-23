@@ -1,28 +1,16 @@
-﻿using System.Diagnostics;
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 
 namespace AdventOfLemon.Advent2015;
 
-public class Day05StringEvaluate
+[Puzzle(2015, 5, "String Evaluate")]
+public class Day05StringEvaluate : Puzzle
 {
-    public void Main()
-    {
-        Console.WriteLine("Day 5 String Evaluate");
-        var stoppy = Stopwatch.StartNew();
-        var niceCount = CountNiceStrings(AdventData2015.Day5Words);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Number of nice strings: {niceCount} . Took {stoppy.ElapsedMilliseconds} ms"
-        );
-        stoppy.Restart();
-        var niceCountAdvanced = CountNiceStrings(AdventData2015.Day5Words, advanced: true);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Number of nice strings (advanced): {niceCountAdvanced} . Took {stoppy.ElapsedMilliseconds} ms"
-        );
-    }
+    public override object? PartOne() => CountNiceStrings(AdventData2015.Day5Words);
+
+    public override object? PartTwo() => CountNiceStrings(AdventData2015.Day5Words, advanced: true);
 
     public int CountNiceStrings(string input, bool advanced = false)
     {

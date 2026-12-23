@@ -1,10 +1,12 @@
 ﻿using System.Text.RegularExpressions;
 using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 
 namespace AdventOfLemon.Advent2024;
 
-public class Advent2024Solution4
+[Puzzle(2024, 4, "Word Search")]
+public class Advent2024Solution4 : Puzzle
 {
     public int Search(string input)
     {
@@ -103,13 +105,11 @@ public class Advent2024Solution4
     {
         foreach (var line in BreakDown(input))
         {
-            Console.WriteLine(line);
+            Log.Info(line);
         }
     }
 
-    public void Main()
-    {
-        Console.WriteLine("Advent2024 Solution 4");
-        Console.WriteLine(SearchX(AdventData2024.PuzzleFourWordSearch));
-    }
+    public override object? PartOne() => Search(AdventData2024.PuzzleFourWordSearch);
+
+    public override object? PartTwo() => SearchX(AdventData2024.PuzzleFourWordSearch);
 }

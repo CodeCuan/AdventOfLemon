@@ -1,27 +1,15 @@
-﻿using System.Diagnostics;
+﻿using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 using Newtonsoft.Json.Linq;
 
 namespace AdventOfLemon.Advent2015;
 
-public class Day12JsonData
+[Puzzle(2015, 12, "JSON Data")]
+public class Day12JsonData : Puzzle
 {
-    public void Main()
-    {
-        Console.WriteLine("Day 12: JSON Data");
-        var stoppy = Stopwatch.StartNew();
-        var numbers = CountNumbers("Day12JsonData.json", false);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Total numbers in JSON: {numbers} . Took {stoppy.ElapsedMilliseconds} ms"
-        );
-        stoppy.Restart();
-        var numbersSansRed = CountNumbers("Day12JsonData.json", true);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Total numbers in JSON (no red): {numbersSansRed} . Took {stoppy.ElapsedMilliseconds} ms"
-        );
-    }
+    public override object? PartOne() => CountNumbers("Day12JsonData.json", false);
+
+    public override object? PartTwo() => CountNumbers("Day12JsonData.json", true);
 
     public int CountNumbers(string fileName, bool checkRed)
     {

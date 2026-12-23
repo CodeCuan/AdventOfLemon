@@ -1,15 +1,17 @@
 ﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 
 namespace AdventOfLemon.Advent2025
 {
-    public class Day03BatteryCalculator
+    [Puzzle(2025, 3, "Battery Calculator")]
+    public class Day03BatteryCalculator : Puzzle
     {
-        public void Main()
-        {
-            Console.WriteLine("Day 3 Battery Calculator");
+        public override object? PartOne() =>
+            CalculateTotalJoltageSolution1(AdventData2025.Day3BatteryBanks, 2);
+
+        public override object? PartTwo() =>
             CalculateTotalJoltageSolution1(AdventData2025.Day3BatteryBanks, 12);
-        }
 
         public long CalculateTotalJoltageSolution1(string input, int batteryCount = 2)
         {
@@ -19,7 +21,6 @@ namespace AdventOfLemon.Advent2025
             {
                 totalVoltage += GetVoltage(bank, batteryCount);
             }
-            Console.WriteLine($"Total Voltage: {totalVoltage}");
             return totalVoltage;
         }
 

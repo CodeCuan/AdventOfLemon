@@ -1,20 +1,15 @@
 ﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 
 namespace AdventOfLemon.Advent2025;
 
-public class Day12PuzzleForms
+[Puzzle(2025, 12, "Puzzle Forms")]
+public class Day12PuzzleForms : Puzzle
 {
     const int shapes = 6;
 
-    public void Main()
-    {
-        Console.WriteLine("Day 12 Puzzle Forms");
-        var sample = CountRegions(AdventData2025.Day12SampleData);
-        Console.WriteLine($"Valid Sample Regions: {sample}");
-        var actual = CountRegions(AdventData2025.Day12PuzzleData);
-        Console.WriteLine($"Valid actual Regions: {actual}");
-    }
+    public override object? PartOne() => CountRegions(AdventData2025.Day12PuzzleData);
 
     public int CountRegions(string input)
     {
@@ -29,7 +24,7 @@ public class Day12PuzzleForms
         int validRegions = 0;
         foreach (var region in treeRegions)
         {
-            if (region.IsValid(puzzleShapes))
+            if (region.IsValid(puzzleShapes, Log))
             {
                 validRegions++;
             }
@@ -76,7 +71,7 @@ public class Day12PuzzleForms
             puzzleRequirements = sections.Skip(2).Select(int.Parse).ToList();
         }
 
-        internal bool IsValid(List<PuzzleShape> puzzleShapes)
+        internal bool IsValid(List<PuzzleShape> puzzleShapes, IPuzzleLog log)
         {
             var xs = x / 3;
             var ys = y / 3;
@@ -93,7 +88,7 @@ public class Day12PuzzleForms
             }
             if (totalReqs > x * y)
                 return false;
-            Console.WriteLine($"Unable to verify {x}-{y}: {string.Join(' ', puzzleRequirements)}");
+            log.Debug($"Unable to verify {x}-{y}: {string.Join(' ', puzzleRequirements)}");
             return true;
         }
     }

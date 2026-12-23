@@ -1,17 +1,15 @@
 ﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 
 namespace AdventOfLemon.Advent2025;
 
-public class Day06MathHomework
+[Puzzle(2025, 6, "Math Homework")]
+public class Day06MathHomework : Puzzle
 {
-    public void Main()
-    {
-        Console.WriteLine("Day 6 Math Homework");
-        SolveProblems(AdventData2025.Day6MathHomework);
+    public override object? PartOne() => SolveProblems(AdventData2025.Day6MathHomework);
 
-        SolveProblems(AdventData2025.Day6MathHomework, false);
-    }
+    public override object? PartTwo() => SolveProblems(AdventData2025.Day6MathHomework, false);
 
     List<MathProblem> mathProblems = [];
 
@@ -27,7 +25,6 @@ public class Day06MathHomework
             problem.Solve();
             total += problem.solution;
         }
-        Console.WriteLine($"Total of all solutions: {total}");
         return total;
     }
 

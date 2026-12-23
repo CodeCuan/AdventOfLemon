@@ -1,21 +1,16 @@
-﻿using System.Diagnostics;
-using AdventOfLemon.Data;
+﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 
 namespace AdventOfLemon.Advent2015;
 
-public class Day25WeatherMachine
+[Puzzle(2015, 25, "Weather Machine")]
+public class Day25WeatherMachine : Puzzle
 {
-    public void Main()
+    public override object? PartOne()
     {
-        Console.WriteLine("Day 25 Weather Machine");
-        var codeString = $"[{AdventData2015.Day25Row}, {AdventData2015.Day25Column}]";
-        var stoppy = Stopwatch.StartNew();
         var codeNum = GetOrderAtPosition(AdventData2015.Day25Row, AdventData2015.Day25Column);
-        var code = GetPassword(codeNum);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Code at position at {codeString} ({codeNum}) is {code} . Generated after {stoppy.ElapsedMilliseconds} ms"
-        );
+        Log.Debug($"Code number is {codeNum}");
+        return GetPassword(codeNum);
     }
 
     private object GetPassword(

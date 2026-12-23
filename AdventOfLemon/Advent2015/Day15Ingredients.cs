@@ -1,35 +1,16 @@
-﻿using System.Diagnostics;
-using AdventOfLemon.Data;
+﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 
 namespace AdventOfLemon.Advent2015;
 
-public class Day15Ingredients
+[Puzzle(2015, 15, "Ingredients")]
+public class Day15Ingredients : Puzzle
 {
-    private const string Sample =
-        @"Butterscotch: capacity -1, durability -2, flavor 6, texture 3, calories 8
-Cinnamon: capacity 2, durability 3, flavor -2, texture -1, calories 3";
+    public override object? PartOne() => GetTotalScore(AdventData2015.Day15IngredientData);
 
-    public void Main()
-    {
-        Console.WriteLine("Day 15: Science for Hungry People");
-        var stoppy = Stopwatch.StartNew();
-        Console.WriteLine(
-            $"Sample Score: {GetTotalScore(Sample)} . Took {stoppy.ElapsedMilliseconds} ms"
-        );
-        stoppy.Restart();
-        var totalScore = GetTotalScore(AdventData2015.Day15IngredientData);
-        Console.WriteLine($"Total Score: {totalScore} in {stoppy.ElapsedMilliseconds}ms");
-        stoppy.Restart();
-        var totalScoreWithCalories = GetTotalScore(
-            AdventData2015.Day15IngredientData,
-            caloryReq: 500
-        );
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Total Score with 500 calories: {totalScoreWithCalories} in {stoppy.ElapsedMilliseconds}ms"
-        );
-    }
+    public override object? PartTwo() =>
+        GetTotalScore(AdventData2015.Day15IngredientData, caloryReq: 500);
 
     public long GetTotalScore(string input, int maxSpoonfuls = 100, int? caloryReq = null)
     {

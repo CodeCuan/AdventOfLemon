@@ -1,27 +1,15 @@
-﻿using System.Diagnostics;
-using AdventOfLemon.Data;
+﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 
 namespace AdventOfLemon.Advent2015;
 
-public class Day09TravellingSalesman
+[Puzzle(2015, 9, "Travelling Salesman")]
+public class Day09TravellingSalesman : Puzzle
 {
-    public void Main()
-    {
-        Console.WriteLine("Day 9 Travelling Salesman");
-        var stoppy = Stopwatch.StartNew();
-        var minDistance = GetMinDistance(AdventData2015.Day9TravellingData, false);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Minimum distance to travel all countries: {minDistance} . Took {stoppy.ElapsedMilliseconds} ms"
-        );
-        stoppy.Restart();
-        var maxDistance = GetMinDistance(AdventData2015.Day9TravellingData, true);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Maximum distance to travel all countries: {maxDistance} . Took {stoppy.ElapsedMilliseconds} ms"
-        );
-    }
+    public override object? PartOne() => GetMinDistance(AdventData2015.Day9TravellingData, false);
+
+    public override object? PartTwo() => GetMinDistance(AdventData2015.Day9TravellingData, true);
 
     public int GetMinDistance(string input, bool useMax)
     {

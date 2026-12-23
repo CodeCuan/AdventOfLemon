@@ -1,37 +1,19 @@
-﻿using System.Diagnostics;
-using AdventOfLemon.Data;
+﻿using AdventOfLemon.Data;
+using AdventOfLemon.Framework;
 using AdventOfLemon.Utilities;
 using AdventOfLemon.Utilities.DataStructures;
 using AdventOfLemon.Utilities.Extensions;
 
 namespace AdventOfLemon.Advent2015;
 
-public class Day13SeatingArrangement
+[Puzzle(2015, 13, "Seating Arrangement")]
+public class Day13SeatingArrangement : Puzzle
 {
-    public void Main()
-    {
-        var optimalHappinessWithMe2 = GetOptimalHappiness(
-            AdventData2015.Day13SeatingArrangements,
-            true
-        );
+    public override object? PartOne() =>
+        GetOptimalHappiness(AdventData2015.Day13SeatingArrangements, false);
 
-        Console.WriteLine("Day 13: Seating Arrangement");
-        var stoppy = Stopwatch.StartNew();
-        var optimalHappiness = GetOptimalHappiness(AdventData2015.Day13SeatingArrangements, false);
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Optimal happiness: {optimalHappiness} . Worked out in {stoppy.ElapsedMilliseconds} ms"
-        );
-        stoppy.Restart();
-        var optimalHappinessWithMe = GetOptimalHappiness(
-            AdventData2015.Day13SeatingArrangements,
-            true
-        );
-        stoppy.Stop();
-        Console.WriteLine(
-            $"Optimal happiness with me: {optimalHappinessWithMe} . Worked out in {stoppy.ElapsedMilliseconds} ms"
-        );
-    }
+    public override object? PartTwo() =>
+        GetOptimalHappiness(AdventData2015.Day13SeatingArrangements, true);
 
     public int GetOptimalHappiness(string data, bool addMe)
     {
