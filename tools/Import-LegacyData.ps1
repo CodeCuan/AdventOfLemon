@@ -11,7 +11,7 @@ param(
     [switch] $Force
 )
 $ErrorActionPreference = 'Stop'
-$inputs = Join-Path $PSScriptRoot '..\AdventOfCoding\PuzzleInputs'
+$inputs = Join-Path $PSScriptRoot '..\AdventOfLemon\PuzzleInputs'
 $pattern = 'const\s+(?:string|int)\s+(?<name>\w+)\s*=\s*(?:@"(?<verbatim>(?:[^"]|"")*)"|"(?<plain>(?:[^"\\]|\\.)*)"|(?<int>-?\d+))\s*;'
 
 function Test-CanWrite([string] $path) {
