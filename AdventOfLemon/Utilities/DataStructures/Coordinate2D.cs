@@ -2,12 +2,8 @@ using AdventOfLemon.Constants;
 
 namespace AdventOfLemon.Utilities.DataStructures;
 
-/// <summary>A point, or an offset between two points. Y points up.</summary>
-/// <remarks>
-/// Keep the generated GetHashCode: with HashCode.Combine, filling a large grid dictionary
-/// (2015 day 6) took about five times as long.
-/// </remarks>
-public readonly record struct Coordinate2D(long X, long Y)
+/// <summary>A point, or an offset between two points. Y points up, X points right.</summary>
+public readonly record struct Coordinate2D(long X, long Y) : IComparable<Coordinate2D>
 {
     /// <summary>Parses exactly two whole numbers, such as "3,-4".</summary>
     public static Coordinate2D Parse(string input, char separator = ',')
@@ -57,4 +53,10 @@ public readonly record struct Coordinate2D(long X, long Y)
     }
 
     public override string ToString() => $"{X},{Y}";
+
+    public int CompareTo(Coordinate2D other)
+    {
+        var byY = Y.CompareTo(other.Y);
+        return byY != 0 ? byY : X.CompareTo(other.X);
+    }
 }
